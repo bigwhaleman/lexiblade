@@ -1,0 +1,2317 @@
+/* ==========================================================================
+   LexiBlade V8 — Dual-Theme Overrides for Campaign World Map & Star-Chart
+   Loaded after css/v6-campaign-map.css and css/v8-theme-core.css.
+   Strictly scoped to campaign selectors (.v6-camp-*, .v6-wt-*, .v6-cpill*,
+   .v6-et-*, .v6-chest-*, .v6-map-*, .v6-mm-*, .v6-stage-dossier,
+   .v6-dossier-*, .v6-dstat*, .v6-dc-*, .v6-dw-*, .v6-dict-copy,
+   .v6-badge-*, .v6-lobby-camp-*, .v6-lcs-*, .v6-report-camp-*, .v6-rc-*,
+   .v6-star*, .v6-hl-*, .v7-banner-*, .v7-rc-*, .v7-sector-*, .v7-st-*,
+   .v7-route-*, .v7-rp-*, .v7-map-*, .v7-msi-*, .v7-warp-btn).
+   Zero layout/geometry alterations · Zero horizontal overflow · WCAG AA+
+   ========================================================================== */
+
+/* ==================== Light-Mode Tuned Glow Keyframes ==================== */
+@keyframes v8-light-current-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 rgba(217, 119, 6, 0.5),
+      0 6px 18px rgba(217, 119, 6, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 0 11px rgba(217, 119, 6, 0),
+      0 8px 22px rgba(2, 132, 199, 0.28);
+  }
+}
+
+@keyframes v8-light-boss-aura {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgba(217, 119, 6, 0.48),
+      0 6px 18px rgba(234, 88, 12, 0.26);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(217, 119, 6, 0.14),
+      0 8px 24px rgba(217, 119, 6, 0.36);
+  }
+}
+
+@keyframes v8-light-chest-pulse {
+  0%, 100% {
+    border-color: #d97706;
+    box-shadow:
+      0 0 0 0 rgba(217, 119, 6, 0.34),
+      0 6px 16px rgba(217, 119, 6, 0.16);
+  }
+  50% {
+    border-color: #f59e0b;
+    box-shadow:
+      0 0 0 5px rgba(217, 119, 6, 0),
+      0 8px 20px rgba(217, 119, 6, 0.28);
+  }
+}
+
+@keyframes v8-light-word-pulse {
+  0% {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45);
+  }
+  100% {
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 0 0 8px rgba(2, 132, 199, 0);
+  }
+}
+
+/* ==========================================================================
+   THEME 1: html[data-theme="light"] — Morning Academy Maritime Star-Chart
+   ========================================================================== */
+
+/* ---------- 1.1 Shared Empty State, Campaign Buttons, Stars & Highlights ---------- */
+html[data-theme="light"] .v6-camp-empty {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+  box-shadow: 0 8px 24px rgba(15, 34, 68, 0.06);
+}
+
+html[data-theme="light"] .v6-camp-empty h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-camp-empty code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #edf3fb;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-camp-btn {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 34, 68, 0.05);
+}
+
+html[data-theme="light"] .v6-camp-btn:hover:not(:disabled) {
+  background: #eef4fc;
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 4px 12px rgba(15, 34, 68, 0.09);
+}
+
+html[data-theme="light"] .v6-camp-btn:disabled {
+  opacity: 0.56;
+}
+
+html[data-theme="light"] .v6-camp-btn-primary,
+html[data-theme="light"] .v6-camp-btn-launch {
+  color: #0f172a;
+  border-color: rgba(217, 119, 6, 0.72);
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+}
+
+html[data-theme="light"] .v6-camp-btn-primary:hover:not(:disabled),
+html[data-theme="light"] .v6-camp-btn-launch:hover:not(:disabled) {
+  color: #0f172a;
+  border-color: #b45309;
+  background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.38);
+}
+
+html[data-theme="light"] .v6-camp-btn-primary:disabled,
+html[data-theme="light"] .v6-camp-btn-launch:disabled {
+  opacity: 0.92;
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #e2e8f0;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .v6-camp-btn-cyan {
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.42);
+  background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 100%);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.09);
+}
+
+html[data-theme="light"] .v6-camp-btn-cyan:hover:not(:disabled) {
+  color: #0c4a6e;
+  border-color: #0284c7;
+  background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+  box-shadow: 0 5px 14px rgba(2, 132, 199, 0.18);
+}
+
+html[data-theme="light"] .v6-camp-btn-ghost {
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+}
+
+html[data-theme="light"] .v6-camp-btn-ghost:hover:not(:disabled) {
+  color: #0f172a;
+  border-color: rgba(2, 132, 199, 0.48);
+  background: #f1f6fd;
+  box-shadow: 0 4px 12px rgba(15, 34, 68, 0.08);
+}
+
+html[data-theme="light"] .v6-star.is-lit {
+  color: #d97706;
+  text-shadow: 0 1px 3px rgba(217, 119, 6, 0.24);
+}
+
+html[data-theme="light"] .v6-star.is-dim {
+  color: #cbd5e1;
+}
+
+html[data-theme="light"] .v6-hl-gold {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v6-hl-cyan {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-hl-emerald {
+  color: #047857;
+}
+
+/* ---------- 1.2 Top World Switcher Bar (6 Textbook Worlds) ---------- */
+html[data-theme="light"] .v6-camp-world-tab {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 3px 10px rgba(15, 34, 68, 0.05);
+}
+
+html[data-theme="light"] .v6-camp-world-tab:hover {
+  border-color: color-mix(in srgb, var(--v6-world-accent, #0284c7) 60%, rgba(15, 23, 42, 0.14));
+  background: linear-gradient(
+    155deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--v6-world-accent, #0284c7) 8%, #f4f8ff) 100%
+  );
+  box-shadow: 0 6px 16px rgba(15, 34, 68, 0.09);
+}
+
+html[data-theme="light"] .v6-camp-world-tab.has-chest {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+html[data-theme="light"] .v6-camp-world-tab.is-active {
+  border-color: var(--v6-world-accent, #0284c7);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--v6-world-accent, #0284c7) 12%, #ffffff) 0%,
+    color-mix(in srgb, var(--v6-world-accent, #0284c7) 5%, #f5f9ff) 100%
+  );
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--v6-world-accent, #0284c7) 42%, transparent),
+    0 8px 20px rgba(15, 34, 68, 0.1);
+}
+
+html[data-theme="light"] .v6-wt-emblem {
+  background: #edf3fb;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+html[data-theme="light"] .v6-camp-world-tab.is-active .v6-wt-emblem {
+  background: color-mix(in srgb, var(--v6-world-accent, #0284c7) 14%, #ffffff);
+  border-color: var(--v6-world-accent, #0284c7);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--v6-world-accent, #0284c7) 26%, transparent);
+}
+
+html[data-theme="light"] .v6-wt-name {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-wt-counts {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-wt-chest-dot {
+  background: #fffbeb;
+  border: 1px solid rgba(217, 119, 6, 0.55);
+  animation: v8-light-chest-pulse 1.9s infinite;
+}
+
+html[data-theme="light"] .v6-wt-bar {
+  background: #e2e8f0;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .v6-wt-bar > span {
+  background: linear-gradient(90deg, var(--v6-world-accent, #0284c7), #f59e0b);
+}
+
+html[data-theme="light"] .v6-wt-stars {
+  color: #b45309;
+}
+
+/* ---------- 1.3 World Journey Banner & Star Milestone Chest Track ---------- */
+html[data-theme="light"] .v6-camp-banner {
+  border-color: color-mix(in srgb, var(--v6-accent, #0284c7) 28%, rgba(15, 23, 42, 0.12));
+  border-top: 3px solid color-mix(in srgb, var(--v6-accent, #0284c7) 78%, #f59e0b);
+  background:
+    radial-gradient(circle at 6% 12%, color-mix(in srgb, var(--v6-accent, #0284c7) 14%, transparent), transparent 40%),
+    radial-gradient(circle at 94% 86%, rgba(245, 158, 11, 0.11), transparent 44%),
+    linear-gradient(135deg, #ffffff 0%, #f0f6ff 55%, #e8f1fd 100%);
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-camp-world-emblem {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--v6-accent, #0284c7) 13%, #eef6ff) 100%
+  );
+  border-color: color-mix(in srgb, var(--v6-accent, #0284c7) 54%, transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--v6-accent, #0284c7) 18%, rgba(15, 34, 68, 0.08));
+}
+
+html[data-theme="light"] .v6-camp-world-eyebrow {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-camp-world-copy h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-camp-world-copy p {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-cpill {
+  background: #edf3fb;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+html[data-theme="light"] .v6-cpill strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-cpill.is-gold {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.42);
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-cpill.is-gold strong {
+  color: #78350f;
+}
+
+html[data-theme="light"] .v6-camp-explore-toggle {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.13);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .v6-et-opt {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-et-opt.is-on {
+  color: #0f172a;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.26);
+}
+
+html[data-theme="light"] .v6-camp-explore-toggle.is-free .v6-et-opt.is-on {
+  color: #042f2e;
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.24);
+}
+
+html[data-theme="light"] .v6-camp-milestone-bar {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v6-camp-mbar-head {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-camp-mbar-head strong {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v7-banner-scope-pill {
+  color: #0369a1;
+  background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 100%);
+  border-color: rgba(2, 132, 199, 0.32);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .v7-banner-scope-pill strong {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v6-camp-mbar-track {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .v6-camp-mbar-fill {
+  background: linear-gradient(90deg, #0284c7, #f59e0b, #fbbf24);
+}
+
+/* Milestone Chest Cards — crisp readable Locked / Claimable / Claimed states */
+html[data-theme="light"] .v6-camp-chest {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-camp-chest.is-locked {
+  opacity: 0.9;
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimable {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #d97706;
+  animation: v8-light-chest-pulse 1.9s infinite;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimed {
+  background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+  border-color: rgba(5, 150, 105, 0.45);
+}
+
+html[data-theme="light"] .v6-chest-icon {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimable .v6-chest-icon {
+  background: #fde68a;
+  border-color: #d97706;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimed .v6-chest-icon {
+  background: #a7f3d0;
+  border-color: rgba(5, 150, 105, 0.5);
+}
+
+html[data-theme="light"] .v6-chest-copy strong {
+  color: #334155;
+}
+
+html[data-theme="light"] .v6-chest-copy small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimable .v6-chest-copy strong {
+  color: #78350f;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimable .v6-chest-copy small {
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimed .v6-chest-copy strong {
+  color: #065f46;
+}
+
+html[data-theme="light"] .v6-camp-chest.is-claimed .v6-chest-copy small {
+  color: #047857;
+}
+
+html[data-theme="light"] .v6-chest-pill.is-locked {
+  background: #e2e8f0;
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v6-chest-pill.is-claimable {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+html[data-theme="light"] .v6-chest-pill.is-claimed {
+  background: #a7f3d0;
+  color: #065f46;
+}
+
+html[data-theme="light"] .v6-camp-toast {
+  background: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.42);
+  color: #047857;
+}
+
+/* ---------- 1.4 V7 Volume Sector Strip (.v7-sector-*, .v7-st-*) ---------- */
+html[data-theme="light"] .v7-sector-strip {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v7-sector-strip-head h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-sector-strip-head span {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-sector-tab {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: #f8fbff;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v7-sector-tab:hover {
+  border-color: rgba(2, 132, 199, 0.58);
+  background: #eff6ff;
+  box-shadow: 0 5px 14px rgba(2, 132, 199, 0.12);
+}
+
+html[data-theme="light"] .v7-sector-tab:focus-visible {
+  outline-color: #0284c7;
+}
+
+html[data-theme="light"] .v7-sector-tab.is-curated {
+  border-color: rgba(217, 119, 6, 0.36);
+  background: linear-gradient(145deg, #fffbeb 0%, #ffffff 74%);
+}
+
+html[data-theme="light"] .v7-sector-tab.is-unloaded {
+  opacity: 0.92;
+  border-color: rgba(100, 116, 139, 0.42);
+  background: #f8fafc;
+}
+
+html[data-theme="light"] .v7-sector-tab.has-chest {
+  border-color: rgba(217, 119, 6, 0.54);
+}
+
+html[data-theme="light"] .v7-sector-tab.is-active {
+  opacity: 1;
+  border-style: solid;
+  border-color: #0284c7;
+  background: linear-gradient(145deg, #eff6ff 0%, #e0f2fe 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(2, 132, 199, 0.32),
+    0 6px 16px rgba(2, 132, 199, 0.15);
+}
+
+html[data-theme="light"] .v7-st-emblem {
+  background: #edf3fb;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+html[data-theme="light"] .v7-sector-tab.is-curated .v7-st-emblem {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+html[data-theme="light"] .v7-sector-tab.is-active .v7-st-emblem {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
+}
+
+html[data-theme="light"] .v7-st-name {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-sector-tab.is-curated .v7-st-name {
+  color: #92400e;
+}
+
+html[data-theme="light"] .v7-sector-tab.is-active .v7-st-name {
+  color: #0c4a6e;
+}
+
+html[data-theme="light"] .v7-st-chest {
+  color: #be123c;
+  background: #ffe4e6;
+  border-color: #f43f5e;
+}
+
+html[data-theme="light"] .v7-st-chest:empty {
+  background: #e11d48;
+  border-color: #fda4af;
+}
+
+html[data-theme="light"] .v7-st-meta {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-st-bar {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .v7-st-bar > span {
+  background: linear-gradient(90deg, #0284c7, #f59e0b);
+}
+
+html[data-theme="light"] .v7-st-stars {
+  color: #b45309;
+}
+
+/* ---------- 1.5 Route Toolbar, Chapter Pager & Inline Word Search ---------- */
+html[data-theme="light"] .v7-route-toolbar {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #f4f8fe;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .v7-route-info {
+  color: #0f172a;
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+html[data-theme="light"] .v7-route-info strong {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v7-route-jump-btn {
+  color: #92400e;
+  border-color: rgba(217, 119, 6, 0.46);
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+html[data-theme="light"] .v7-route-jump-btn:hover:not(:disabled) {
+  color: #78350f;
+  border-color: #d97706;
+  background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+}
+
+html[data-theme="light"] .v7-route-jump-btn:focus-visible {
+  outline-color: #0284c7;
+}
+
+html[data-theme="light"] .v7-map-search-icon {
+  color: #64748b;
+}
+
+html[data-theme="light"] .v7-map-search-input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-map-search-input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+html[data-theme="light"] .v7-map-search-input:focus {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+html[data-theme="light"] .v7-map-search-clear {
+  background: #edf2f7;
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-map-search-clear:hover {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+html[data-theme="light"] .v7-map-search-dropdown {
+  border-color: rgba(2, 132, 199, 0.34);
+  background: #ffffff;
+  box-shadow:
+    0 14px 32px rgba(15, 34, 68, 0.14),
+    0 0 0 1px rgba(2, 132, 199, 0.08);
+}
+
+html[data-theme="light"] .v7-map-search-head {
+  background: #f1f7fe;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-map-search-head strong {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v7-map-search-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .v7-map-search-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html[data-theme="light"] .v7-map-search-item {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: #f8fbff;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-map-search-item:hover {
+  border-color: #0284c7;
+  background: #eff6ff;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.1);
+}
+
+html[data-theme="light"] .v7-map-search-item:focus-visible {
+  outline-color: #0284c7;
+}
+
+html[data-theme="light"] .v7-msi-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-msi-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
+html[data-theme="light"] .v7-msi-sub {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-msi-words {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v7-msi-words > span,
+html[data-theme="light"] .v7-msi-words > em,
+html[data-theme="light"] .v7-msi-words > code,
+html[data-theme="light"] .v7-msi-word-chip {
+  background: #eef6ff;
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #334155;
+}
+
+html[data-theme="light"] .v7-msi-words strong,
+html[data-theme="light"] .v7-msi-words b {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v7-map-search-empty {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-route-pager {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v7-route-nav-btn {
+  border-color: rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .v7-route-nav-btn:hover:not(:disabled) {
+  border-color: #0284c7;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v7-route-pill {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .v7-route-pill:hover {
+  border-color: #0284c7;
+  background: #eff6ff;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-route-pill:focus-visible {
+  outline-color: #0284c7;
+}
+
+html[data-theme="light"] .v7-rp-stars {
+  color: #64748b;
+}
+
+html[data-theme="light"] .v7-route-pill.is-cleared {
+  border-color: rgba(5, 150, 105, 0.45);
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+html[data-theme="light"] .v7-route-pill.is-cleared .v7-rp-stars {
+  color: #047857;
+}
+
+html[data-theme="light"] .v7-route-pill.has-current {
+  border-color: #0284c7;
+}
+
+html[data-theme="light"] .v7-route-pill.has-current::after {
+  background: #0284c7;
+}
+
+html[data-theme="light"] .v7-route-pill.is-active {
+  border-color: #d97706;
+  background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+  color: #78350f;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.3), 0 4px 10px rgba(217, 119, 6, 0.18);
+}
+
+html[data-theme="light"] .v7-route-pill.is-active .v7-rp-range {
+  color: #78350f;
+}
+
+html[data-theme="light"] .v7-route-pill.is-active .v7-rp-stars {
+  color: #92400e;
+}
+
+html[data-theme="light"] .v7-route-ellipsis {
+  color: #64748b;
+}
+
+/* Sector Loading Box & Stargate Warp Footer */
+html[data-theme="light"] .v7-map-loading-box {
+  border-color: rgba(2, 132, 199, 0.36);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(2, 132, 199, 0.08), transparent 58%),
+    radial-gradient(circle at 50% 84%, rgba(245, 158, 11, 0.07), transparent 55%),
+    linear-gradient(160deg, #f8fbff 0%, #edf4fc 100%);
+}
+
+html[data-theme="light"] .v7-map-loading-box h4,
+html[data-theme="light"] .v7-map-loading-box strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v7-map-loading-box p,
+html[data-theme="light"] .v7-map-loading-box small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-map-spinner {
+  border-color: rgba(2, 132, 199, 0.18);
+  border-top-color: #0284c7;
+  border-right-color: #d97706;
+  box-shadow: 0 0 14px rgba(2, 132, 199, 0.18);
+}
+
+html[data-theme="light"] .v7-map-spinner::after {
+  border-color: rgba(217, 119, 6, 0.18);
+  border-bottom-color: #f59e0b;
+}
+
+html[data-theme="light"] .v7-map-warp-footer {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v7-map-warp-footer > span {
+  color: #475569;
+}
+
+html[data-theme="light"] .v7-warp-btn {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v7-warp-btn:hover:not(:disabled) {
+  border-color: #d97706;
+  background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 100%);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.16);
+}
+
+/* ---------- 1.6 Left S-Curve Star-Chart Canvas & Interactive Nodes ---------- */
+html[data-theme="light"] .v6-map-stage {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-map-stage-head h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-map-stage-head p {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-map-legend {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-leg.is-cleared i {
+  background: #059669;
+  box-shadow: 0 0 6px rgba(5, 150, 105, 0.45);
+}
+
+html[data-theme="light"] .v6-leg.is-current i {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+}
+
+html[data-theme="light"] .v6-leg.is-boss i {
+  background: #ea580c;
+  box-shadow: 0 0 6px rgba(234, 88, 12, 0.5);
+}
+
+/* Clear-Sky Parchment Star-Chart Canvas */
+html[data-theme="light"] .v6-map-canvas-desktop {
+  border-color: rgba(2, 132, 199, 0.22);
+  background: radial-gradient(circle at 50% 45%, #f7fbff 0%, #e6f0fc 70%, #dae8fa 100%);
+  box-shadow: inset 0 2px 12px rgba(2, 132, 199, 0.08);
+}
+
+html[data-theme="light"] .v6-map-chapter-tag {
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 8px rgba(15, 34, 68, 0.08);
+}
+
+html[data-theme="light"] .v6-map-chapter-tag.is-mid {
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.96);
+  border-color: rgba(217, 119, 6, 0.42);
+}
+
+/* Boss Pills on Star-Chart */
+html[data-theme="light"] .v6-map-boss-pill {
+  color: #ffffff;
+  background: linear-gradient(135deg, #c2410c 0%, #b91c1c 100%);
+  border-color: rgba(254, 240, 138, 0.85);
+  box-shadow: 0 3px 10px rgba(194, 65, 12, 0.3);
+}
+
+html[data-theme="light"] .v6-map-boss-pill.tier-mid {
+  color: #ffffff;
+  background: linear-gradient(135deg, #b45309 0%, #c2410c 100%);
+  border-color: rgba(254, 240, 138, 0.88);
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.32);
+}
+
+html[data-theme="light"] .v6-map-boss-pill.tier-chapter {
+  color: #fdf4ff;
+  background: linear-gradient(135deg, #be123c 0%, #7e22ce 100%);
+  border-color: rgba(244, 114, 182, 0.85);
+  box-shadow: 0 3px 12px rgba(190, 24, 93, 0.32);
+}
+
+html[data-theme="light"] .v6-map-boss-pill.tier-volume {
+  color: #fef9c3;
+  background: linear-gradient(135deg, #b45309 0%, #b91c1c 52%, #7f1d1d 100%);
+  border-color: #fde047;
+  box-shadow:
+    0 0 0 1px rgba(180, 83, 9, 0.36),
+    0 4px 14px rgba(185, 28, 28, 0.36);
+}
+
+/* Star-Chart Node Crests — ultra-crisp states against sky-blue parchment */
+html[data-theme="light"] .v6-map-node-crest {
+  border-color: #94a3b8;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e4eefb 82%);
+  box-shadow:
+    0 6px 14px rgba(15, 34, 68, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="light"] .v6-map-node.is-boss .v6-map-node-crest {
+  border-color: #ea580c;
+  background: radial-gradient(circle at 35% 28%, #fff7ed 0%, #fed7aa 58%, #fdba74 100%);
+  box-shadow:
+    0 6px 16px rgba(234, 88, 12, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="light"] .v6-map-node.status-cleared .v6-map-node-crest {
+  border-color: #059669;
+  background: radial-gradient(circle at 35% 28%, #ecfdf5 0%, #a7f3d0 74%, #6ee7b7 100%);
+  box-shadow:
+    0 0 14px rgba(5, 150, 105, 0.26),
+    0 6px 14px rgba(15, 34, 68, 0.12);
+}
+
+html[data-theme="light"] .v6-map-node.status-cleared.is-boss .v6-map-node-crest {
+  border-color: #d97706;
+  background: radial-gradient(circle at 35% 28%, #fffbeb 0%, #fde68a 60%, #fbbf24 100%);
+  animation: v8-light-boss-aura 2.8s ease-in-out infinite;
+}
+
+html[data-theme="light"] .v6-map-node.status-current .v6-map-node-crest {
+  border-color: #d97706;
+  background: radial-gradient(circle at 35% 28%, #fffbeb 0%, #fde68a 56%, #f59e0b 100%);
+  animation: v8-light-current-pulse 2.2s ease-in-out infinite;
+}
+
+html[data-theme="light"] .v6-map-node.status-current.is-boss .v6-map-node-crest {
+  border-color: #ea580c;
+  background: radial-gradient(circle at 35% 28%, #fffbeb 0%, #fde68a 48%, #fb923c 100%);
+  animation: v8-light-current-pulse 2.2s ease-in-out infinite;
+}
+
+html[data-theme="light"] .v6-map-node.status-locked:not(.is-free-open) .v6-map-node-crest {
+  opacity: 0.92;
+  filter: saturate(0.55);
+  border-color: #94a3b8;
+  background: radial-gradient(circle at 35% 28%, #f8fafc 0%, #dbe5f2 82%);
+  box-shadow: 0 4px 10px rgba(15, 34, 68, 0.1);
+}
+
+html[data-theme="light"] .v6-map-node.is-boss.status-locked:not(.is-free-open) .v6-map-node-crest {
+  opacity: 0.92;
+  filter: saturate(0.65);
+  border-color: #d97706;
+  background: radial-gradient(circle at 35% 28%, #fffaf2 0%, #ebd8c0 82%);
+}
+
+html[data-theme="light"] .v6-map-node.is-free-open .v6-map-node-crest {
+  border-color: #0284c7;
+  border-style: dashed;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e0f2fe 82%);
+}
+
+html[data-theme="light"] .v6-map-node.is-boss.is-free-open .v6-map-node-crest {
+  border-color: #ea580c;
+  border-style: dashed;
+  background: radial-gradient(circle at 35% 28%, #fff7ed 0%, #ffedd5 82%);
+}
+
+html[data-theme="light"] .v6-map-node.is-selected .v6-map-node-crest {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+
+html[data-theme="light"] .v6-map-node-num {
+  background: #1e293b;
+  border: 1.5px solid #ffffff;
+  color: #fef08a;
+  box-shadow: 0 2px 6px rgba(15, 34, 68, 0.24);
+}
+
+html[data-theme="light"] .v6-map-lock-badge,
+html[data-theme="light"] .v6-map-free-badge,
+html[data-theme="light"] .v6-map-dict-badge {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 34, 68, 0.14);
+}
+
+html[data-theme="light"] .v6-map-dict-badge {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+html[data-theme="light"] .v6-map-node-caption {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 3px 10px rgba(15, 34, 68, 0.1);
+}
+
+html[data-theme="light"] .v6-map-node.is-selected .v6-map-node-caption {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow:
+    0 0 0 2px rgba(2, 132, 199, 0.2),
+    0 4px 12px rgba(2, 132, 199, 0.16);
+}
+
+html[data-theme="light"] .v6-map-node-region {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-map-node.status-locked:not(.is-free-open) .v6-map-node-region {
+  color: #475569;
+}
+
+/* Mobile Vertical Winding Trail */
+html[data-theme="light"] .v6-map-mobile-chapter {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.38);
+}
+
+html[data-theme="light"] .v6-map-mobile-row.has-next .v6-map-mobile-spine::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(100, 116, 139, 0.45) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+html[data-theme="light"] .v6-map-mobile-row.has-next.is-lit .v6-map-mobile-spine::after {
+  background: linear-gradient(to bottom, #f59e0b, #0284c7);
+}
+
+html[data-theme="light"] .v6-map-mobile-dot {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #334155;
+}
+
+html[data-theme="light"] .v6-map-mobile-dot.status-cleared {
+  border-color: #059669;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+html[data-theme="light"] .v6-map-mobile-dot.status-current {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-map-mobile-card {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: #f8fbff;
+  box-shadow: 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-map-mobile-card.is-boss {
+  border-color: rgba(217, 119, 6, 0.52);
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 78%);
+}
+
+html[data-theme="light"] .v6-map-mobile-card.is-selected {
+  border-color: #0284c7;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1.5px rgba(2, 132, 199, 0.3);
+}
+
+html[data-theme="light"] .v6-mm-crest {
+  background: #edf3fb;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .v6-mm-region {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-mm-tag {
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+html[data-theme="light"] .v6-mm-tag.tier-mid {
+  color: #9a3412;
+  background: #ffedd5;
+  border-color: rgba(234, 88, 12, 0.34);
+}
+
+html[data-theme="light"] .v6-mm-tag.tier-chapter {
+  color: #86198f;
+  background: #fae8ff;
+  border-color: rgba(192, 38, 211, 0.34);
+}
+
+html[data-theme="light"] .v6-mm-tag.tier-volume {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: rgba(220, 38, 38, 0.36);
+}
+
+html[data-theme="light"] .v6-mm-sub {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-mm-pill {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-mm-pill.status-cleared {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+html[data-theme="light"] .v6-mm-pill.status-current {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-mm-pill.is-free {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* ---------- 1.7 Right Stage Dossier Panel (.v6-stage-dossier, .v6-dossier-*) ---------- */
+html[data-theme="light"] .v6-stage-dossier {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-stage-dossier.is-empty {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-stage-dossier.is-boss-stage {
+  border-color: rgba(217, 119, 6, 0.48);
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.09), 0 2px 6px rgba(15, 34, 68, 0.05);
+}
+
+html[data-theme="light"] .v6-dossier-chapter {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+html[data-theme="light"] .v6-dossier-stagetag {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
+html[data-theme="light"] .v6-dossier-stagetag.is-boss {
+  color: #ffffff;
+  background: linear-gradient(135deg, #c2410c 0%, #b91c1c 100%);
+  border-color: rgba(251, 191, 36, 0.72);
+}
+
+html[data-theme="light"] .v6-dossier-stagetag.is-boss.tier-chapter {
+  color: #fdf4ff;
+  background: linear-gradient(135deg, #be123c 0%, #7e22ce 100%);
+  border-color: rgba(244, 114, 182, 0.75);
+}
+
+html[data-theme="light"] .v6-dossier-stagetag.is-boss.tier-volume {
+  color: #fef9c3;
+  background: linear-gradient(135deg, #b45309 0%, #b91c1c 54%, #7f1d1d 100%);
+  border-color: #fde047;
+}
+
+html[data-theme="light"] .v6-dossier-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dossier-unit-name {
+  color: #334155;
+}
+
+html[data-theme="light"] .v6-dossier-topic {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-boss-card {
+  border-color: rgba(15, 23, 42, 0.11);
+  background: #f6f9fe;
+}
+
+html[data-theme="light"] .v6-dossier-boss-card.is-boss {
+  border-color: rgba(234, 88, 12, 0.38);
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+}
+
+html[data-theme="light"] .v6-dossier-boss-avatar {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.34);
+  box-shadow: 0 3px 10px rgba(15, 34, 68, 0.08);
+}
+
+html[data-theme="light"] .v6-dossier-boss-tier {
+  color: #c2410c;
+}
+
+html[data-theme="light"] .v6-dossier-boss-name {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dossier-boss-title {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dstat {
+  background: #f6f9fe;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v6-dstat span {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dstat strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dstat strong.v6-hl-gold {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v6-dstat strong.v6-hl-cyan {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-dstat strong.v6-hl-emerald {
+  color: #047857;
+}
+
+html[data-theme="light"] .v6-dossier-dict-crown {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.36);
+}
+
+html[data-theme="light"] .v6-dossier-virgin {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.34);
+}
+
+html[data-theme="light"] .v6-dossier-virgin span {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-dossier-virgin small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-criteria {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v6-dc-row {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dc-row.is-met {
+  color: #065f46;
+}
+
+html[data-theme="light"] .v6-dc-star {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v6-dc-mark {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .v6-dc-row.is-met .v6-dc-mark {
+  color: #059669;
+}
+
+html[data-theme="light"] .v6-dossier-sec-head h4 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dossier-sec-head span {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-words::-webkit-scrollbar {
+  width: 6px;
+}
+
+html[data-theme="light"] .v6-dossier-words::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+html[data-theme="light"] .v6-dossier-words::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+html[data-theme="light"] .v6-dossier-word-card {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-dossier-word-card:hover {
+  border-color: rgba(2, 132, 199, 0.5);
+  background: #f0f7ff;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.1);
+}
+
+html[data-theme="light"] .v6-dossier-word-card.is-speaking {
+  animation: v8-light-word-pulse 0.6s ease;
+}
+
+html[data-theme="light"] .v6-dw-icon {
+  background: #f1f6fd;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .v6-dw-word {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dw-spk {
+  color: #475569;
+  opacity: 0.86;
+}
+
+html[data-theme="light"] .v6-dw-phonetic {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .v6-dw-zh {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-launch-box {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: #f6f9fe;
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn:hover {
+  border-color: rgba(2, 132, 199, 0.42);
+  background: #ebf3fd;
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn.is-active {
+  border-color: #d97706;
+  background: #fffbeb;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.22);
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn.is-active strong {
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-dossier-mode-btn.is-active small {
+  color: #b45309;
+}
+
+html[data-theme="light"] .v6-dossier-dict-toggle {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: #f6f9fe;
+}
+
+html[data-theme="light"] .v6-dossier-dict-toggle.is-on {
+  border-color: #0284c7;
+  background: #e0f2fe;
+}
+
+html[data-theme="light"] .v6-dossier-dict-toggle input {
+  accent-color: #0284c7;
+}
+
+html[data-theme="light"] .v6-dict-copy strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-dossier-dict-toggle.is-on .v6-dict-copy strong {
+  color: #0c4a6e;
+}
+
+html[data-theme="light"] .v6-dict-copy small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-dossier-free-hint {
+  color: #047857;
+  font-weight: 600;
+}
+
+/* ---------- 1.8 Collected Badges Showcase Strip ---------- */
+html[data-theme="light"] .v6-camp-badges-panel {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-camp-badges-head h3 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-camp-badges-head span {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-camp-badge-chip {
+  border-color: color-mix(in srgb, var(--v6-badge-accent, #f59e0b) 48%, rgba(15, 23, 42, 0.12));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--v6-badge-accent, #f59e0b) 12%, #ffffff) 0%,
+    #f8fbff 100%
+  );
+}
+
+html[data-theme="light"] .v6-badge-txt strong {
+  color: #92400e;
+}
+
+html[data-theme="light"] .v6-badge-txt small {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-camp-badges-empty {
+  color: #475569;
+}
+
+/* ---------- 1.9 Lobby Compact Campaign Strip (.v6-lobby-camp-*) ---------- */
+html[data-theme="light"] .v6-lobby-camp-strip {
+  border-color: color-mix(in srgb, var(--v6-accent, #0284c7) 36%, rgba(15, 23, 42, 0.12));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--v6-accent, #0284c7) 10%, #ffffff) 0%,
+    #ffffff 48%,
+    #f3f8ff 100%
+  );
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-lobby-camp-strip.has-chest {
+  border-color: rgba(217, 119, 6, 0.62);
+}
+
+html[data-theme="light"] .v6-lcs-icon {
+  background: color-mix(in srgb, var(--v6-accent, #0284c7) 12%, #f8fbff);
+  border-color: color-mix(in srgb, var(--v6-accent, #0284c7) 44%, transparent);
+}
+
+html[data-theme="light"] .v6-lcs-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-lcs-dot {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .v6-lcs-chest-pill {
+  color: #0f172a;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+}
+
+html[data-theme="light"] .v6-lcs-bar {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .v6-lcs-bar > span {
+  background: linear-gradient(90deg, var(--v6-accent, #0284c7), #f59e0b);
+}
+
+html[data-theme="light"] .v6-lcs-next {
+  color: #475569;
+}
+
+/* ---------- 1.10 Post-Battle Report Campaign Card (.v6-report-camp-*) ---------- */
+html[data-theme="light"] .v6-report-camp-card {
+  border-color: rgba(217, 119, 6, 0.38);
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--v6-accent, #f59e0b) 12%, transparent), transparent 48%),
+    linear-gradient(145deg, #ffffff 0%, #f4f8ff 100%);
+  box-shadow: 0 10px 28px rgba(15, 34, 68, 0.08), 0 2px 6px rgba(15, 34, 68, 0.04);
+}
+
+html[data-theme="light"] .v6-report-camp-card.tone-perfect {
+  border-color: #d97706;
+  box-shadow:
+    0 0 0 1px rgba(217, 119, 6, 0.22),
+    0 12px 28px rgba(217, 119, 6, 0.14);
+}
+
+html[data-theme="light"] .v6-report-camp-card.tone-fail {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .v6-rc-stars-wrap {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.34);
+}
+
+html[data-theme="light"] .v6-rc-star.is-lit {
+  color: #f59e0b;
+  text-shadow: 0 2px 10px rgba(217, 119, 6, 0.38);
+}
+
+html[data-theme="light"] .v6-rc-star.is-dim {
+  color: #cbd5e1;
+}
+
+html[data-theme="light"] .v6-rc-badge.tone-perfect {
+  color: #0f172a;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+}
+
+html[data-theme="light"] .v6-rc-badge.tone-clear,
+html[data-theme="light"] .v6-rc-badge.tone-improve {
+  color: #042f2e;
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+}
+
+html[data-theme="light"] .v6-rc-badge.tone-fail {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .v6-rc-world-pill {
+  color: #334155;
+  background: #edf3fb;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .v7-rc-vol-pill {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
+html[data-theme="light"] .v6-rc-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .v6-rc-boss-line {
+  color: #475569;
+}
+
+html[data-theme="light"] .v6-rc-notice.is-gold {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.38);
+}
+
+html[data-theme="light"] .v6-rc-notice.is-gold strong {
+  color: #78350f;
+}
+
+html[data-theme="light"] .v6-rc-notice.is-emerald {
+  color: #065f46;
+  background: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.38);
+}
+
+html[data-theme="light"] .v6-rc-notice.is-emerald strong {
+  color: #064e3b;
+}
+
+html[data-theme="light"] .v6-rc-notice.is-cyan {
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+html[data-theme="light"] .v6-rc-notice.is-cyan strong {
+  color: #0c4a6e;
+}
+
+/* ==========================================================================
+   THEME 2: html[data-theme="dark"] — Brightened Sapphire Starlight
+   Lifts near-black #060a14 / #080d19 / #090e1a / #0f172a surfaces by +2 steps
+   to crisp sapphire navy #1b2a46 / #223556 with clear card hierarchy.
+   ========================================================================== */
+
+/* ---------- 2.1 Shared Empty State, Buttons & Stars (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-camp-empty {
+  background: #1b2a46;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-camp-empty h3 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v6-camp-empty code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #152238;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+html[data-theme="dark"] .v6-camp-btn {
+  background: #243759;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v6-camp-btn:hover:not(:disabled) {
+  background: #2d446e;
+  border-color: rgba(148, 163, 184, 0.54);
+}
+
+html[data-theme="dark"] .v6-camp-btn-primary,
+html[data-theme="dark"] .v6-camp-btn-launch {
+  color: #0b1121;
+  border-color: rgba(253, 224, 71, 0.85);
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  box-shadow: 0 5px 18px rgba(245, 158, 11, 0.36);
+}
+
+html[data-theme="dark"] .v6-camp-btn-primary:hover:not(:disabled),
+html[data-theme="dark"] .v6-camp-btn-launch:hover:not(:disabled) {
+  color: #0b1121;
+  border-color: #fef08a;
+  background: linear-gradient(135deg, #fef08a, #fbbf24);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.48);
+}
+
+html[data-theme="dark"] .v6-camp-btn-primary:disabled,
+html[data-theme="dark"] .v6-camp-btn-launch:disabled {
+  opacity: 0.86;
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.32);
+  background: #243759;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .v6-camp-btn-cyan {
+  color: #e0f2fe;
+  border-color: rgba(56, 189, 248, 0.56);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), #243759);
+}
+
+html[data-theme="dark"] .v6-camp-btn-cyan:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.44), #2d446e);
+}
+
+html[data-theme="dark"] .v6-camp-btn-ghost {
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.34);
+  background: rgba(34, 53, 86, 0.88);
+}
+
+html[data-theme="dark"] .v6-camp-btn-ghost:hover:not(:disabled) {
+  color: #ffffff;
+  border-color: rgba(251, 191, 36, 0.58);
+  background: #2d446e;
+}
+
+html[data-theme="dark"] .v6-star.is-dim {
+  color: rgba(148, 163, 184, 0.42);
+}
+
+/* ---------- 2.2 Top World Switcher Bar (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-camp-world-tab {
+  border-color: rgba(148, 163, 184, 0.26);
+  background: linear-gradient(145deg, #223556 0%, #1b2a46 100%);
+  box-shadow: 0 4px 14px rgba(4, 10, 24, 0.24);
+}
+
+html[data-theme="dark"] .v6-camp-world-tab:hover {
+  border-color: rgba(251, 191, 36, 0.52);
+  background: linear-gradient(145deg, #2b426a 0%, #213455 100%);
+}
+
+html[data-theme="dark"] .v6-camp-world-tab.is-active {
+  border-color: var(--v6-world-accent, #fbbf24);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--v6-world-accent, #fbbf24) 16%, #294068) 0%,
+    #1e3050 100%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--v6-world-accent, #fbbf24) 55%, transparent),
+    0 8px 22px rgba(4, 10, 24, 0.36);
+}
+
+html[data-theme="dark"] .v6-wt-emblem {
+  background: #16243e;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] .v6-wt-name {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v6-wt-counts {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-wt-bar {
+  background: #142038;
+}
+
+html[data-theme="dark"] .v6-wt-stars {
+  color: #fde68a;
+}
+
+/* ---------- 2.3 World Banner & Milestone Chest Track (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-camp-banner {
+  border-color: rgba(251, 191, 36, 0.34);
+  background:
+    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--v6-accent, #38bdf8) 22%, transparent), transparent 44%),
+    radial-gradient(circle at 92% 85%, rgba(251, 191, 36, 0.14), transparent 45%),
+    linear-gradient(145deg, #223556 0%, #1b2a46 100%);
+}
+
+html[data-theme="dark"] .v6-camp-world-emblem {
+  background: #16243e;
+}
+
+html[data-theme="dark"] .v6-camp-world-copy p {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-cpill {
+  background: #172642;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .v6-cpill.is-gold {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+html[data-theme="dark"] .v6-camp-explore-toggle {
+  background: #15233c;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+html[data-theme="dark"] .v6-et-opt {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-camp-milestone-bar {
+  border-top-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-camp-mbar-head {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-banner-scope-pill {
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 191, 36, 0.15));
+  border-color: rgba(56, 189, 248, 0.46);
+}
+
+html[data-theme="dark"] .v6-camp-mbar-track {
+  background: #142038;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-camp-chest {
+  background: #213252;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] .v6-camp-chest.is-locked {
+  opacity: 0.88;
+  background: #213252;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+html[data-theme="dark"] .v6-camp-chest.is-claimable {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), #243759);
+}
+
+html[data-theme="dark"] .v6-camp-chest.is-claimed {
+  border-color: rgba(16, 185, 129, 0.54);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), #213554);
+}
+
+html[data-theme="dark"] .v6-chest-icon {
+  background: #172642;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+html[data-theme="dark"] .v6-chest-copy strong {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v6-chest-copy small {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-camp-chest.is-locked .v6-chest-copy strong {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .v6-camp-chest.is-locked .v6-chest-copy small {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-chest-pill.is-locked {
+  background: #2c436b;
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-camp-toast {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.52);
+  color: #d1fae5;
+}
+
+/* ---------- 2.4 V7 Volume Sector Strip (Brightened Dark) ---------- */
+html[data-theme="dark"] .v7-sector-strip {
+  border-color: color-mix(in srgb, var(--v6-accent, #fbbf24) 30%, rgba(148, 163, 184, 0.3));
+  background:
+    radial-gradient(circle at 6% 0%, color-mix(in srgb, var(--v6-accent, #38bdf8) 15%, transparent), transparent 45%),
+    radial-gradient(circle at 96% 100%, rgba(251, 191, 36, 0.12), transparent 44%),
+    linear-gradient(150deg, #213455 0%, #192844 100%);
+}
+
+html[data-theme="dark"] .v7-sector-strip-head span {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-sector-tab {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(145deg, #243759 0%, #1c2c4a 100%);
+}
+
+html[data-theme="dark"] .v7-sector-tab:hover {
+  background: linear-gradient(145deg, #2c436b 0%, #223556 100%);
+}
+
+html[data-theme="dark"] .v7-sector-tab.is-curated {
+  border-color: rgba(251, 191, 36, 0.44);
+  background: linear-gradient(145deg, rgba(66, 51, 24, 0.65), #223556 68%);
+}
+
+html[data-theme="dark"] .v7-sector-tab.is-unloaded {
+  opacity: 0.9;
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+html[data-theme="dark"] .v7-sector-tab.is-active {
+  background:
+    radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--v6-accent, #fbbf24) 24%, transparent), transparent 64%),
+    linear-gradient(145deg, #2c446e 0%, #203252 100%);
+}
+
+html[data-theme="dark"] .v7-st-emblem {
+  background: #16243e;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] .v7-st-meta {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-st-bar {
+  background: #142038;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* ---------- 2.5 Route Toolbar, Pager & Search (Brightened Dark) ---------- */
+html[data-theme="dark"] .v7-route-toolbar {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(145deg, #1f3152 0%, #182742 100%);
+}
+
+html[data-theme="dark"] .v7-route-info {
+  color: #f1f5f9;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+html[data-theme="dark"] .v7-map-search-input {
+  background: #142038;
+  border-color: rgba(148, 163, 184, 0.34);
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v7-map-search-input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .v7-map-search-input:focus {
+  background: #101b30;
+  border-color: #38bdf8;
+}
+
+html[data-theme="dark"] .v7-map-search-dropdown {
+  border-color: rgba(56, 189, 248, 0.44);
+  background: linear-gradient(165deg, #213455 0%, #172642 100%);
+}
+
+html[data-theme="dark"] .v7-map-search-head {
+  background: rgba(56, 189, 248, 0.14);
+  border-bottom-color: rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-map-search-list::-webkit-scrollbar-track {
+  background: #152238;
+}
+
+html[data-theme="dark"] .v7-map-search-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+html[data-theme="dark"] .v7-map-search-item {
+  border-color: rgba(148, 163, 184, 0.26);
+  background: #243759;
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .v7-map-search-item:hover {
+  background: #2d446e;
+  border-color: #fbbf24;
+}
+
+html[data-theme="dark"] .v7-msi-sub {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-msi-words > span,
+html[data-theme="dark"] .v7-msi-words > em,
+html[data-theme="dark"] .v7-msi-words > code,
+html[data-theme="dark"] .v7-msi-word-chip {
+  background: #16243d;
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .v7-route-pager {
+  border-top-color: rgba(148, 163, 184, 0.22);
+}
+
+html[data-theme="dark"] .v7-route-nav-btn {
+  background: #243759;
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .v7-route-pill {
+  background: #213354;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .v7-route-pill:hover {
+  background: #2d446e;
+}
+
+html[data-theme="dark"] .v7-rp-stars {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v7-route-pill.is-cleared {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.24), #213455);
+}
+
+html[data-theme="dark"] .v7-map-loading-box {
+  border-color: rgba(56, 189, 248, 0.42);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.18), transparent 58%),
+    radial-gradient(circle at 50% 82%, rgba(251, 191, 36, 0.1), transparent 55%),
+    linear-gradient(160deg, #1f3254 0%, #162542 100%);
+}
+
+html[data-theme="dark"] .v7-map-warp-footer {
+  border-top-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v7-warp-btn {
+  border-color: rgba(56, 189, 248, 0.44);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), #243759);
+  color: #e0f2fe;
+}
+
+/* ---------- 2.6 Left Map Stage, Sapphire Star-Chart Canvas & Mobile Trail ---------- */
+html[data-theme="dark"] .v6-map-stage {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(160deg, #203253 0%, #182642 100%);
+}
+
+html[data-theme="dark"] .v6-map-stage-head p,
+html[data-theme="dark"] .v6-map-legend {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-map-canvas-desktop {
+  border-color: rgba(125, 211, 252, 0.28);
+  background: radial-gradient(circle at 50% 45%, rgba(42, 74, 134, 0.48), rgba(18, 31, 56, 0.96) 76%);
+}
+
+html[data-theme="dark"] .v6-map-chapter-tag {
+  color: #e2e8f0;
+  background: rgba(24, 39, 68, 0.88);
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+html[data-theme="dark"] .v6-map-chapter-tag.is-mid {
+  color: #fde68a;
+  background: rgba(34, 48, 76, 0.92);
+  border-color: rgba(251, 191, 36, 0.48);
+}
+
+html[data-theme="dark"] .v6-map-node-crest {
+  border-color: rgba(148, 163, 184, 0.5);
+  background: radial-gradient(circle at 35% 30%, #344e7d, #1c2e50 76%);
+  box-shadow: 0 8px 18px rgba(4, 10, 24, 0.44);
+}
+
+html[data-theme="dark"] .v6-map-node.is-boss .v6-map-node-crest {
+  background: radial-gradient(circle at 35% 28%, #63280a, #241b3d 78%);
+}
+
+html[data-theme="dark"] .v6-map-node.status-cleared .v6-map-node-crest {
+  background: radial-gradient(circle at 35% 28%, #0c7557, #192b4c 76%);
+}
+
+html[data-theme="dark"] .v6-map-node.status-cleared.is-boss .v6-map-node-crest {
+  background: radial-gradient(circle at 35% 28%, #92400e, #1d2c4d 78%);
+}
+
+html[data-theme="dark"] .v6-map-node.status-current .v6-map-node-crest {
+  background: radial-gradient(circle at 35% 28%, #254ca8, #192b4c 78%);
+}
+
+html[data-theme="dark"] .v6-map-node.status-locked:not(.is-free-open) .v6-map-node-crest {
+  opacity: 0.84;
+  filter: saturate(0.62);
+}
+
+html[data-theme="dark"] .v6-map-node-num {
+  background: #162440;
+  border-color: rgba(251, 191, 36, 0.64);
+}
+
+html[data-theme="dark"] .v6-map-lock-badge,
+html[data-theme="dark"] .v6-map-free-badge,
+html[data-theme="dark"] .v6-map-dict-badge {
+  background: #1a2a47;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+html[data-theme="dark"] .v6-map-dict-badge {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: rgba(14, 165, 233, 0.32);
+}
+
+html[data-theme="dark"] .v6-map-node-caption {
+  background: rgba(23, 37, 64, 0.92);
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+html[data-theme="dark"] .v6-map-node.is-selected .v6-map-node-caption {
+  background: rgba(31, 49, 82, 0.98);
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+html[data-theme="dark"] .v6-map-mobile-dot {
+  background: #1e2f50;
+  border-color: rgba(148, 163, 184, 0.48);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .v6-map-mobile-card {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #223556;
+}
+
+html[data-theme="dark"] .v6-map-mobile-card.is-selected {
+  background: #2c446e;
+}
+
+html[data-theme="dark"] .v6-mm-crest {
+  background: #172642;
+  border-color: rgba(148, 163, 184, 0.34);
+}
+
+html[data-theme="dark"] .v6-mm-sub {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-mm-pill {
+  background: #2b426a;
+  color: #cbd5e1;
+}
+
+/* ---------- 2.7 Right Stage Dossier Panel (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-stage-dossier {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(155deg, #213456 0%, #192844 100%);
+}
+
+html[data-theme="dark"] .v6-dossier-topic,
+html[data-theme="dark"] .v6-dossier-boss-title,
+html[data-theme="dark"] .v6-dstat span,
+html[data-theme="dark"] .v6-dossier-virgin small,
+html[data-theme="dark"] .v6-dc-row,
+html[data-theme="dark"] .v6-dossier-sec-head span,
+html[data-theme="dark"] .v6-dw-zh,
+html[data-theme="dark"] .v6-dossier-mode-btn small,
+html[data-theme="dark"] .v6-dict-copy small {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-dossier-boss-card {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #243759;
+}
+
+html[data-theme="dark"] .v6-dossier-boss-card.is-boss {
+  border-color: rgba(249, 115, 22, 0.56);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), #243759);
+}
+
+html[data-theme="dark"] .v6-dossier-boss-avatar {
+  background: #172540;
+}
+
+html[data-theme="dark"] .v6-dstat {
+  background: #223556;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-dossier-criteria {
+  background: #182742;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-dc-row.is-met {
+  color: #d1fae5;
+}
+
+html[data-theme="dark"] .v6-dossier-words::-webkit-scrollbar {
+  width: 6px;
+}
+
+html[data-theme="dark"] .v6-dossier-words::-webkit-scrollbar-track {
+  background: #152238;
+  border-radius: 999px;
+}
+
+html[data-theme="dark"] .v6-dossier-words::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+}
+
+html[data-theme="dark"] .v6-dossier-word-card {
+  border-color: rgba(148, 163, 184, 0.26);
+  background: #223556;
+}
+
+html[data-theme="dark"] .v6-dossier-word-card:hover {
+  border-color: rgba(56, 189, 248, 0.62);
+  background: #2c436b;
+}
+
+html[data-theme="dark"] .v6-dw-icon {
+  background: #172540;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-dossier-launch-box {
+  border-top-color: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .v6-dossier-mode-btn {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #223556;
+}
+
+html[data-theme="dark"] .v6-dossier-mode-btn:hover {
+  background: #2a4168;
+}
+
+html[data-theme="dark"] .v6-dossier-mode-btn.is-active {
+  border-color: rgba(251, 191, 36, 0.78);
+  background: rgba(251, 191, 36, 0.2);
+}
+
+html[data-theme="dark"] .v6-dossier-dict-toggle {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #223556;
+}
+
+html[data-theme="dark"] .v6-dossier-dict-toggle.is-on {
+  border-color: rgba(56, 189, 248, 0.68);
+  background: rgba(56, 189, 248, 0.2);
+}
+
+/* ---------- 2.8 Collected Badges Showcase (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-camp-badges-panel {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(145deg, #213455 0%, #182742 100%);
+}
+
+html[data-theme="dark"] .v6-camp-badges-head span,
+html[data-theme="dark"] .v6-badge-txt small,
+html[data-theme="dark"] .v6-camp-badges-empty {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .v6-camp-badge-chip {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--v6-badge-accent, #fbbf24) 20%, transparent),
+    #223556
+  );
+}
+
+/* ---------- 2.9 Lobby Compact Campaign Strip (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-lobby-camp-strip {
+  border-color: color-mix(in srgb, var(--v6-accent, #fbbf24) 48%, rgba(148, 163, 184, 0.3));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--v6-accent, #fbbf24) 17%, transparent),
+    #223556 48%,
+    #1a2944 100%
+  );
+}
+
+html[data-theme="dark"] .v6-lcs-icon {
+  background: #172540;
+}
+
+html[data-theme="dark"] .v6-lcs-bar {
+  background: #142038;
+}
+
+html[data-theme="dark"] .v6-lcs-next {
+  color: #cbd5e1;
+}
+
+/* ---------- 2.10 Post-Battle Report Campaign Card (Brightened Dark) ---------- */
+html[data-theme="dark"] .v6-report-camp-card {
+  border-color: rgba(251, 191, 36, 0.45);
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--v6-accent, #fbbf24) 20%, transparent), transparent 48%),
+    linear-gradient(145deg, #223556 0%, #1a2944 100%);
+}
+
+html[data-theme="dark"] .v6-rc-stars-wrap {
+  background: #16243e;
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+html[data-theme="dark"] .v6-rc-star.is-dim {
+  color: rgba(148, 163, 184, 0.36);
+}
+
+html[data-theme="dark"] .v6-rc-badge.tone-fail {
+  color: #f1f5f9;
+  background: #334b74;
+}
+
+html[data-theme="dark"] .v6-rc-world-pill {
+  color: #e2e8f0;
+  background: #172642;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-theme="dark"] .v7-rc-vol-pill {
+  color: #fef3c7;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(56, 189, 248, 0.16));
+  border-color: rgba(251, 191, 36, 0.46);
+}
+
+html[data-theme="dark"] .v6-rc-boss-line {
+  color: #cbd5e1;
+}
+
+/* ==================== Reduced Motion Respect ==================== */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .v6-map-node.status-current .v6-map-node-crest,
+  html[data-theme="light"] .v6-map-node.status-current.is-boss .v6-map-node-crest,
+  html[data-theme="light"] .v6-map-node.status-cleared.is-boss .v6-map-node-crest,
+  html[data-theme="light"] .v6-camp-chest.is-claimable,
+  html[data-theme="light"] .v6-wt-chest-dot,
+  html[data-theme="light"] .v6-dossier-word-card.is-speaking {
+    animation: none !important;
+  }
+}

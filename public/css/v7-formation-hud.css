@@ -1,0 +1,1193 @@
+/* ==========================================================================
+   LexiBlade V7 — Unobstructed Twin-Wing Fighting VS HUD & Rune Formation Deck
+   Solves:
+   1. Zero-occlusion Arena Stage: moves Hero/Boss bars above Canvas (.arena-vs-bar)
+      and Live Combat Ticker below Canvas (.combat-ticker-bar).
+   2. Word Formation Duel Console: elemental formation dashboard (#formation-status-bar)
+      and linked star-rail rune constellation letter nodes (#letter-slots.v7-formation-slots).
+   Unified with Dark-Space Obsidian × Cyan/Gold/Elemental Neon Design Tokens.
+   ========================================================================== */
+
+/* ==================== 1. TOP TWIN-WING FIGHTING VS BOARD (.arena-vs-bar) ==================== */
+.arena-vs-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.14), transparent 46%),
+    radial-gradient(circle at 88% 50%, rgba(244, 63, 94, 0.16), transparent 46%),
+    linear-gradient(180deg, rgba(17, 25, 44, 0.96), rgba(9, 14, 26, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arena-vs-bar.max-mode-active {
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(251, 191, 36, 0.35),
+    0 6px 26px rgba(249, 115, 22, 0.34),
+    inset 0 0 18px rgba(251, 191, 36, 0.14);
+}
+
+.arena-vs-bar.counter-window {
+  border-color: rgba(244, 63, 94, 0.82);
+  box-shadow:
+    0 0 0 1px rgba(244, 63, 94, 0.32),
+    0 6px 24px rgba(244, 63, 94, 0.28);
+}
+
+.vs-wing {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Reset legacy absolute-positioned combatant bars so they live cleanly inside .arena-vs-bar */
+.arena-vs-bar .combatant-bar {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  backdrop-filter: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.arena-vs-bar .hero-bar {
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 3.5px solid var(--cyan);
+  background: linear-gradient(125deg, rgba(14, 116, 144, 0.18), rgba(9, 14, 26, 0.78) 60%);
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+}
+
+.arena-vs-bar .boss-bar {
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-right: 3.5px solid var(--rose);
+  background: linear-gradient(235deg, rgba(190, 18, 60, 0.2), rgba(9, 14, 26, 0.78) 60%);
+  box-shadow: inset 0 1px 0 rgba(254, 205, 211, 0.08);
+}
+
+/* Compact header & fighting meter hierarchy inside Twin Wings */
+.arena-vs-bar .cbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  margin-bottom: 3px;
+  min-width: 0;
+}
+
+.arena-vs-bar .cbar-head > span,
+.arena-vs-bar .cbar-head > strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arena-vs-bar .cbar-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+.arena-vs-bar .cbar-head > strong {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 900;
+  color: #f8fafc;
+}
+
+.arena-vs-bar .combatant-bar .mt-xs {
+  margin-top: 5px;
+}
+
+/* Optional 2-column sub-meter layout (SP + MAX side-by-side) if wrapped in .vs-sub-meters */
+.arena-vs-bar .vs-sub-meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.arena-vs-bar .vs-sub-meter {
+  min-width: 0;
+}
+
+.arena-vs-bar .vs-sub-meter .cbar-head {
+  margin-top: 0;
+  margin-bottom: 3px;
+  font-size: 11px;
+}
+
+.arena-vs-bar .vs-sub-meter .cbar-head > strong {
+  font-size: 11px;
+}
+
+/* Fighting-game crisp beveled health, SP, MAX rage, and Boss charge bars */
+.arena-vs-bar .bar-track {
+  height: 10px;
+  background: rgba(5, 10, 20, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+.arena-vs-bar .bar-track.thin {
+  height: 6px;
+}
+
+.arena-vs-bar .bar-track.rage-track {
+  height: 7px;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.arena-vs-bar .bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arena-vs-bar .bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.arena-vs-bar .bar-fill.hp {
+  background: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+.arena-vs-bar .bar-fill.sp {
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #818cf8 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+/* Symmetrical fighting-game Boss HP & Charge bars anchored toward center VS emblem */
+.arena-vs-bar .boss-bar .bar-track {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.arena-vs-bar .bar-fill.boss {
+  background: linear-gradient(270deg, #be123c 0%, #e11d48 52%, #fb7185 100%);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+.arena-vs-bar .bar-fill.charge {
+  background: linear-gradient(270deg, #f59e0b 0%, #f97316 55%, #ef4444 100%);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.45);
+}
+
+.arena-vs-bar.max-mode-active .bar-fill.rage,
+.arena-vs-bar .bar-fill.rage.full {
+  background: linear-gradient(90deg, #fef08a 0%, #fbbf24 45%, #f97316 80%, #f43f5e 100%);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+}
+
+/* Center VS Emblem & Dominance Indicator */
+.vs-center-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 10px;
+  min-width: 68px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.24), rgba(15, 23, 42, 0.92) 72%);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow:
+    0 0 18px rgba(251, 191, 36, 0.16),
+    inset 0 1px 0 rgba(254, 240, 138, 0.24);
+  user-select: none;
+}
+
+.vs-emblem {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #fde047 48%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(249, 115, 22, 0.55));
+}
+
+.vs-dominance-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fde68a;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(9, 14, 26, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  white-space: nowrap;
+}
+
+/* ==================== 2. PURE UNOBSTRUCTED ENLARGED STAGE (.stage-wrapper) ==================== */
+.stage-wrapper {
+  position: relative;
+  display: block;
+  height: 266px;
+  padding: 0;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.24);
+  background: #070c18;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.46),
+    inset 0 0 28px rgba(15, 23, 42, 0.5);
+}
+
+.stage-wrapper #arena-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 0;
+}
+
+/* ==================== 3. STANDALONE LIVE COMBAT TICKER BAR (.combat-ticker-bar) ==================== */
+.combat-ticker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(23, 33, 53, 0.96) 50%, rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  min-width: 0;
+}
+
+/* Reset #combat-ticker from legacy Canvas overlay into clean static broadcast strip */
+.combat-ticker-bar #combat-ticker,
+.combat-ticker-bar .combat-ticker,
+#combat-ticker.combat-ticker-static {
+  position: static;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fde68a;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 4. WORD FORMATION DUEL DASHBOARD (#formation-status-bar) ==================== */
+#formation-status-bar,
+.v7-formation-bar {
+  --fmt-primary: #f97316;
+  --fmt-secondary: #fde047;
+  --fmt-glow: rgba(249, 115, 22, 0.55);
+  --fmt-dark: #7c2d12;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(13, 21, 38, 0.96), rgba(9, 14, 26, 0.98));
+  background:
+    radial-gradient(circle at 6% 50%, color-mix(in srgb, var(--fmt-primary) 16%, transparent), transparent 48%),
+    radial-gradient(circle at 94% 50%, rgba(244, 63, 94, 0.14), transparent 44%),
+    linear-gradient(145deg, rgba(13, 21, 38, 0.96), rgba(9, 14, 26, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid color-mix(in srgb, var(--fmt-primary) 36%, rgba(148, 163, 184, 0.2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.v7-formation-bar:empty {
+  display: none;
+  margin-bottom: 0;
+}
+
+.v7-formation-bar.is-max {
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.28), inset 0 0 14px rgba(251, 191, 36, 0.12);
+}
+
+.v7-formation-bar.is-vulnerable {
+  border-color: rgba(244, 63, 94, 0.72);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.24);
+}
+
+.v7-formation-bar.is-sealed {
+  border-color: rgba(168, 85, 247, 0.72);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.24);
+}
+
+.v7-formation-bar.is-rusting {
+  border-color: rgba(249, 115, 22, 0.72);
+}
+
+.v7-formation-bar.is-error {
+  border-color: rgba(244, 63, 94, 0.85);
+}
+
+.v7-formation-bar.is-complete {
+  border-color: var(--fmt-secondary);
+  box-shadow: 0 0 18px var(--fmt-glow);
+}
+
+.v7-fmt-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.v7-fmt-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.v7-fmt-icon {
+  font-size: 15px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px var(--fmt-glow));
+}
+
+.v7-fmt-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #f8fafc;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.v7-fmt-rune-tag {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--fmt-secondary);
+  background: color-mix(in srgb, var(--fmt-primary) 20%, rgba(9, 14, 26, 0.8));
+  border: 1px solid color-mix(in srgb, var(--fmt-primary) 42%, transparent);
+  white-space: nowrap;
+}
+
+.v7-fmt-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  white-space: nowrap;
+}
+
+.v7-fmt-progress strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--fmt-secondary);
+  font-weight: 900;
+}
+
+.v7-fmt-state-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v7-fmt-state-tag.mode-locked {
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+}
+
+.v7-fmt-state-tag.mode-ready {
+  background: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+}
+
+.v7-fmt-state-tag.mode-rusting {
+  background: rgba(249, 115, 22, 0.22);
+  color: #fed7aa;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.v7-fmt-state-tag.mode-sealed {
+  background: rgba(168, 85, 247, 0.24);
+  color: #f3e8ff;
+  border: 1px solid rgba(168, 85, 247, 0.48);
+}
+
+.v7-fmt-state-tag.mode-dictation {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.24));
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+/* Formation Power Tug-of-War Gauge */
+.v7-fmt-tug {
+  flex: 1 1 190px;
+  max-width: 280px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v7-fmt-tug-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  line-height: 1.15;
+}
+
+.v7-tug-label-hero {
+  color: var(--fmt-secondary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.v7-tug-label-boss {
+  color: #fda4af;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.v7-tug-verdict {
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.v7-tug-track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(5, 8, 17, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  overflow: visible;
+}
+
+.v7-tug-hero {
+  height: 100%;
+  border-radius: 999px 0 0 999px;
+  background: linear-gradient(90deg, var(--fmt-dark), var(--fmt-primary) 55%, var(--fmt-secondary) 100%);
+  box-shadow: 0 0 10px var(--fmt-glow);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v7-tug-boss {
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(270deg, #4c0519, #be123c 55%, #fb7185 100%);
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.4);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v7-tug-spark {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: radial-gradient(circle, #ffffff 15%, var(--fmt-secondary) 60%, var(--fmt-primary) 100%);
+  box-shadow: 0 0 10px #ffffff, 0 0 16px var(--fmt-glow);
+  transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==================== 5. RUNE CONSTELLATION LETTER SLOTS (#letter-slots.v7-formation-slots) ==================== */
+#letter-slots.v7-formation-slots {
+  --fmt-primary: #f97316;
+  --fmt-secondary: #fde047;
+  --fmt-glow: rgba(249, 115, 22, 0.55);
+  --fmt-dark: #7c2d12;
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px 3px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  min-height: 64px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--fmt-primary) 10%, transparent), transparent 68%),
+    linear-gradient(180deg, rgba(8, 13, 25, 0.92), rgba(13, 21, 38, 0.88));
+  border: 1px solid color-mix(in srgb, var(--fmt-primary) 26%, rgba(148, 163, 184, 0.2));
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#letter-slots.v7-formation-slots.is-max {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: inset 0 0 20px rgba(249, 115, 22, 0.16), 0 0 14px rgba(251, 191, 36, 0.2);
+}
+
+#letter-slots.v7-formation-slots.is-complete {
+  border-color: var(--fmt-secondary);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--fmt-primary) 22%, transparent), 0 0 18px var(--fmt-glow);
+}
+
+#letter-slots.v7-formation-slots.is-error {
+  border-color: rgba(244, 63, 94, 0.65);
+}
+
+.v7-formation-empty {
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: 0.4px;
+}
+
+/* Syllable Star-Rail Group */
+.formation-syl-group {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+/* Intra-Syllable Star-Rail Connector */
+.formation-link {
+  display: inline-block;
+  width: 8px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  flex-shrink: 0;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.formation-link.is-warm {
+  background: color-mix(in srgb, var(--fmt-primary) 72%, #38bdf8);
+  box-shadow: 0 0 6px var(--fmt-glow);
+}
+
+.formation-link.is-lit {
+  background: linear-gradient(90deg, var(--fmt-primary), var(--fmt-secondary));
+  box-shadow: 0 0 8px var(--fmt-glow);
+}
+
+/* Inter-Syllable Star-Spark Divider */
+.formation-syl-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  margin: 0 2px;
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(125, 211, 252, 0.68);
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
+}
+
+.formation-syl-sep.is-lit {
+  color: var(--fmt-secondary);
+  text-shadow: 0 0 10px var(--fmt-glow);
+  transform: scale(1.18);
+}
+
+/* Rune Constellation Letter Node (.formation-node) */
+.formation-node {
+  position: relative;
+  width: 40px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  background: linear-gradient(165deg, rgba(20, 31, 52, 0.94), rgba(9, 14, 26, 0.96));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* Inner geometric rune facet border */
+.formation-node .fn-aura {
+  position: absolute;
+  inset: 3px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  pointer-events: none;
+  transition: border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.formation-node .fn-char {
+  position: relative;
+  z-index: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: lowercase;
+  color: #f8fafc;
+}
+
+.formation-node .fn-pip {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  pointer-events: none;
+  transition: background 0.16s ease, box-shadow 0.16s ease, width 0.16s ease;
+}
+
+/* State: Lit / Activated Constellation Node */
+.formation-node.ok {
+  border-color: var(--fmt-primary);
+  background: linear-gradient(165deg, rgba(249, 115, 22, 0.24), rgba(9, 14, 26, 0.95));
+  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--fmt-primary) 34%, rgba(15, 23, 42, 0.92)), color-mix(in srgb, var(--fmt-dark) 75%, rgba(9, 14, 26, 0.96)));
+  box-shadow:
+    0 0 14px var(--fmt-glow),
+    inset 0 0 12px color-mix(in srgb, var(--fmt-secondary) 22%, transparent);
+  animation: v7NodeIgnite 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.formation-node.ok .fn-aura {
+  border-color: color-mix(in srgb, var(--fmt-secondary) 46%, transparent);
+}
+
+.formation-node.ok .fn-char {
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--fmt-glow);
+}
+
+.formation-node.ok .fn-pip {
+  width: 18px;
+  background: var(--fmt-secondary);
+  box-shadow: 0 0 8px var(--fmt-glow);
+}
+
+/* State: Error / Cracked Node */
+.formation-node.bad {
+  border-color: var(--rose);
+  background: linear-gradient(165deg, rgba(190, 18, 60, 0.34), rgba(76, 5, 25, 0.92));
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.45), inset 0 0 10px rgba(244, 63, 94, 0.24);
+  animation: v7NodeCrack 0.3s ease;
+}
+
+.formation-node.bad .fn-aura {
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.formation-node.bad .fn-char {
+  color: #ffe4e6;
+  text-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
+}
+
+.formation-node.bad .fn-pip {
+  width: 16px;
+  background: #fb7185;
+}
+
+/* State: Active Cursor Target Reticle */
+.formation-node.cursor {
+  border-color: var(--cyan);
+  background: linear-gradient(165deg, rgba(14, 116, 144, 0.26), rgba(9, 14, 26, 0.96));
+  animation: v7CursorPulse 1.25s ease-in-out infinite;
+  transform: translateY(-1px);
+}
+
+.formation-node.cursor .fn-aura {
+  border-color: rgba(125, 211, 252, 0.55);
+  border-style: dashed;
+}
+
+.formation-node.cursor .fn-pip {
+  width: 16px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+}
+
+/* State: Micro-Hint / First-Last Revealed Gilded Rune */
+.formation-node.hint-revealed {
+  border-color: rgba(251, 191, 36, 0.62);
+  background: linear-gradient(165deg, rgba(251, 191, 36, 0.16), rgba(15, 23, 42, 0.94));
+}
+
+.formation-node.hint-revealed .fn-char {
+  color: #fde68a;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.42);
+}
+
+.formation-node.hint-revealed .fn-pip {
+  background: rgba(251, 191, 36, 0.65);
+}
+
+/* State: Guided Ghost Spirit Outline */
+.formation-node.hint-ghost {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--fmt-primary) 42%, rgba(148, 163, 184, 0.34));
+}
+
+.formation-node.hint-ghost .fn-char {
+  color: rgba(203, 213, 225, 0.46);
+}
+
+/* State: Pure Blind Mystic Rune Star (✦) */
+.formation-node.blind-rune .fn-char {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.48);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--fmt-primary) 35%, transparent);
+}
+
+.formation-node.cursor.blind-rune .fn-char {
+  color: rgba(125, 211, 252, 0.88);
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+}
+
+/* Long Word Scaling (10+ letters stay crisp without crowding) */
+#letter-slots.v7-formation-slots.is-long-word .formation-node {
+  width: 35px;
+  height: 42px;
+  border-radius: 9px;
+}
+
+#letter-slots.v7-formation-slots.is-long-word .formation-node .fn-char {
+  font-size: 19px;
+}
+
+#letter-slots.v7-formation-slots.is-long-word .formation-node.blind-rune .fn-char {
+  font-size: 12.5px;
+}
+
+#letter-slots.v7-formation-slots.is-long-word .formation-link {
+  width: 5px;
+}
+
+#letter-slots.v7-formation-slots.is-extra-long .formation-node {
+  width: 32px;
+  height: 40px;
+}
+
+#letter-slots.v7-formation-slots.is-extra-long .formation-node .fn-char {
+  font-size: 18px;
+}
+
+/* Animations */
+@keyframes v7NodeIgnite {
+  0% {
+    transform: scale(0.86);
+    filter: brightness(1.35);
+  }
+  55% {
+    transform: scale(1.08);
+    filter: brightness(1.18);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes v7NodeCrack {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-2deg); }
+  50% { transform: translateX(4px) rotate(2deg); }
+  80% { transform: translateX(-2px); }
+}
+
+@keyframes v7CursorPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgba(56, 189, 248, 0.25),
+      0 0 12px rgba(56, 189, 248, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(56, 189, 248, 0.45),
+      0 0 20px rgba(56, 189, 248, 0.56);
+  }
+}
+
+/* ==================== 6. TABLET ADAPTATION (<= 1060px) ==================== */
+@media (max-width: 1060px) {
+  .arena-vs-bar {
+    gap: 7px;
+    padding: 6px 8px;
+    margin-bottom: 7px;
+  }
+
+  .arena-vs-bar .combatant-bar {
+    padding: 6px 9px;
+  }
+
+  .vs-center-badge {
+    min-width: 54px;
+    padding: 3px 7px;
+  }
+
+  .vs-emblem {
+    font-size: 17px;
+  }
+
+  .stage-wrapper {
+    display: block;
+    height: 248px;
+    padding: 0;
+  }
+
+  .stage-wrapper #arena-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .v7-fmt-tug {
+    min-width: 150px;
+  }
+}
+
+/* ==================== 7. MOBILE ADAPTATION (<= 680px & <= 640px) ==================== */
+@media (max-width: 680px) {
+  /* Ultra-compact Twin-Wing VS Bar (total height <= 78px on mobile) */
+  .arena-vs-bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px 5px;
+    margin-bottom: 6px;
+    border-radius: 11px;
+  }
+
+  .arena-vs-bar .combatant-bar {
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+
+  .arena-vs-bar .hero-bar {
+    border-left-width: 2.5px;
+  }
+
+  .arena-vs-bar .boss-bar {
+    border-right-width: 2.5px;
+  }
+
+  .arena-vs-bar .cbar-head {
+    font-size: 10.5px;
+    line-height: 1.15;
+    gap: 3px;
+    margin-bottom: 2px;
+  }
+
+  .arena-vs-bar .cbar-head > strong {
+    font-size: 10px;
+  }
+
+  .arena-vs-bar .combatant-bar .mt-xs {
+    margin-top: 2px;
+  }
+
+  .arena-vs-bar .vs-sub-meters {
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .arena-vs-bar .vs-sub-meter .cbar-head {
+    font-size: 9.5px;
+    gap: 2px;
+  }
+
+  .arena-vs-bar .vs-sub-meter .cbar-head > strong {
+    font-size: 9.5px;
+  }
+
+  .arena-vs-bar #hero-rage-label,
+  .arena-vs-bar #boss-charge-label {
+    font-size: 9.5px;
+    max-width: 62px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .arena-vs-bar .bar-track {
+    height: 5.5px;
+  }
+
+  .arena-vs-bar .bar-track.thin,
+  .arena-vs-bar .bar-track.rage-track {
+    height: 4px;
+  }
+
+  .arena-vs-bar .mini-badge,
+  .arena-vs-bar .counter-ready-pill {
+    font-size: 9px;
+    padding: 0 4px;
+  }
+
+  .vs-center-badge {
+    min-width: 28px;
+    padding: 2px 4px;
+    border-radius: 7px;
+    gap: 0;
+  }
+
+  .vs-emblem {
+    font-size: 12.5px;
+    letter-spacing: 0;
+  }
+
+  .vs-dominance-pill {
+    display: none;
+  }
+
+  /* Pure Unobstructed Mobile Stage (overrides v5-touch-mobile.css grid/136px rules) */
+  .stage-wrapper {
+    display: block !important;
+    grid-template-columns: none !important;
+    height: 212px !important;
+    padding: 0 !important;
+    margin-bottom: 5px;
+    border-radius: 12px;
+  }
+
+  .stage-wrapper #arena-canvas {
+    grid-column: auto !important;
+    order: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  /* Standalone Compact Combat Ticker below Stage */
+  .combat-ticker-bar {
+    margin-bottom: 7px;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+
+  .combat-ticker-bar #combat-ticker,
+  .combat-ticker-bar .combat-ticker {
+    font-size: 11px;
+  }
+
+  /* Compact Formation Status Bar */
+  #formation-status-bar,
+  .v7-formation-bar {
+    padding: 6px 8px;
+    gap: 6px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+  }
+
+  .v7-fmt-left {
+    gap: 5px;
+  }
+
+  .v7-fmt-name {
+    font-size: 12px;
+  }
+
+  .v7-fmt-rune-tag {
+    display: none;
+  }
+
+  .v7-fmt-progress,
+  .v7-fmt-state-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+
+  .v7-fmt-tug {
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .v7-fmt-tug-head {
+    font-size: 10px;
+  }
+
+  .v7-tug-track {
+    height: 7px;
+  }
+
+  /* Compact Rune Constellation Slots (Zero Horizontal Overflow at 390px) */
+  #letter-slots.v7-formation-slots {
+    padding: 8px 8px;
+    min-height: 52px;
+    gap: 6px 2px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+  }
+
+  .formation-node {
+    width: 31px;
+    height: 37px;
+    border-radius: 8px;
+  }
+
+  .formation-node .fn-aura {
+    inset: 2px;
+    border-radius: 6px;
+  }
+
+  .formation-node .fn-char {
+    font-size: 17.5px;
+  }
+
+  .formation-node.blind-rune .fn-char {
+    font-size: 12px;
+  }
+
+  .formation-node .fn-pip {
+    bottom: 2px;
+    width: 10px;
+    height: 2px;
+  }
+
+  .formation-link {
+    width: 4px;
+    height: 2px;
+  }
+
+  .formation-syl-sep {
+    width: 12px;
+    margin: 0 1px;
+    font-size: 9.5px;
+  }
+
+  #letter-slots.v7-formation-slots.is-long-word .formation-node {
+    width: 28px;
+    height: 34px;
+  }
+
+  #letter-slots.v7-formation-slots.is-long-word .formation-node .fn-char {
+    font-size: 16px;
+  }
+
+  #letter-slots.v7-formation-slots.is-extra-long .formation-node {
+    width: 26px;
+    height: 32px;
+  }
+
+  #letter-slots.v7-formation-slots.is-extra-long .formation-node .fn-char {
+    font-size: 15px;
+  }
+}
+
+/* ==================== 8. EXTRA-COMPACT SMALL PHONES (<= 430px) ==================== */
+@media (max-width: 430px) {
+  .arena-vs-bar {
+    gap: 3px;
+    padding: 4px 4px;
+  }
+
+  .arena-vs-bar .combatant-bar {
+    padding: 3.5px 5px;
+  }
+
+  .arena-vs-bar .cbar-head {
+    font-size: 9.8px;
+  }
+
+  .arena-vs-bar .cbar-head > strong {
+    font-size: 9.5px;
+  }
+
+  /* Keep Boss emoji + name crisp while preventing truncation crowding */
+  .arena-vs-bar #boss-charge-label {
+    max-width: 56px;
+  }
+
+  .stage-wrapper {
+    height: 212px !important;
+    padding: 0 !important;
+  }
+
+  .stage-wrapper #arena-canvas {
+    height: 100% !important;
+  }
+
+  .formation-node {
+    width: 29px;
+    height: 35px;
+  }
+
+  .formation-node .fn-char {
+    font-size: 16.5px;
+  }
+
+  #letter-slots.v7-formation-slots.is-long-word .formation-node {
+    width: 26px;
+    height: 32px;
+  }
+
+  #letter-slots.v7-formation-slots.is-long-word .formation-node .fn-char {
+    font-size: 15px;
+  }
+}

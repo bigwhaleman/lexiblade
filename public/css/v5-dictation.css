@@ -1,0 +1,703 @@
+/* ==========================================================================
+   LexiBlade V5 — Acoustic Dictation Boss Mode UI Styles
+   Unified with Dark-Space Nebula × Cyan/Purple Neon × Gilded-Gold Tokens
+   ========================================================================== */
+
+/* ==================== 1. 大厅「🎧 听音盲拼 Boss 模式」高亮开关卡 ==================== */
+.v5-dictation-toggle-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.11),
+    rgba(99, 102, 241, 0.1) 52%,
+    rgba(23, 33, 53, 0.96)
+  );
+  border: 1.5px solid rgba(56, 189, 248, 0.32);
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.v5-dictation-toggle-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.16), transparent 62%);
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.18s ease;
+}
+
+.v5-dictation-toggle-card:hover {
+  border-color: rgba(56, 189, 248, 0.62);
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.17),
+    rgba(168, 85, 247, 0.14) 55%,
+    rgba(30, 44, 70, 0.96)
+  );
+  transform: translateY(-1px);
+}
+
+.v5-dictation-toggle-card.active,
+.v5-dictation-toggle-card:has(input:checked) {
+  border-color: rgba(56, 189, 248, 0.88);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.22),
+    rgba(168, 85, 247, 0.22) 55%,
+    rgba(15, 23, 42, 0.96)
+  );
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.34),
+    0 6px 20px rgba(56, 189, 248, 0.22),
+    inset 0 0 16px rgba(56, 189, 248, 0.12);
+}
+
+.v5-dictation-toggle-card.active::before,
+.v5-dictation-toggle-card:has(input:checked)::before {
+  opacity: 1;
+}
+
+.v5-dictation-toggle-card .toggle-setting-text,
+.v5-dictation-toggle-card .v5-dict-toggle-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v5-dictation-toggle-card .toggle-setting-text strong,
+.v5-dictation-toggle-card .v5-dict-toggle-copy strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f0f9ff;
+}
+
+.v5-dictation-toggle-card .toggle-setting-text small,
+.v5-dictation-toggle-card .v5-dict-toggle-copy small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.v5-dictation-toggle-card .v5-dict-new-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+  color: #f8fafc;
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.32);
+}
+
+.v5-dictation-toggle-card .switch-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.v5-dictation-toggle-card .switch-wrap input:checked + .switch-slider {
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  border-color: rgba(186, 230, 253, 0.72);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.48);
+}
+
+/* Optional subtle accent on Forge Console when Dictation Mode is active */
+.forge-console.mode-dictation {
+  border-color: rgba(56, 189, 248, 0.56);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.16), inset 0 0 24px rgba(168, 85, 247, 0.08);
+}
+
+/* ==================== 2. 战斗区声学听写控制台 (.v5-dictation-deck) ==================== */
+.v5-dictation-deck {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.18), transparent 52%),
+    radial-gradient(circle at 92% 100%, rgba(168, 85, 247, 0.18), transparent 55%),
+    linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 26, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(186, 230, 253, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Prevent double box framing if host container already carries .v5-dictation-deck */
+.v5-dictation-deck > .v5-dictation-deck {
+  margin-bottom: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.v5-dict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v5-dict-badges,
+.v5-dict-counters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v5-dict-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.24));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.16);
+}
+
+.v5-dict-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+}
+
+.v5-dict-counter strong {
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.v5-dict-peek-stat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+
+/* ==================== 3. 9 柱声波律动动画条 (.v5-soundwave) ==================== */
+.v5-dict-stage {
+  display: flex;
+  align-items: center;
+}
+
+.v5-soundwave-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(9, 14, 26, 0.72);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.v5-soundwave-trigger:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+}
+
+.v5-soundwave-trigger:active {
+  transform: scale(0.992);
+}
+
+.v5-soundwave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+
+.v5-wave-bar {
+  display: block;
+  width: 4.5px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #818cf8 55%, #a855f7 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.38);
+  opacity: 0.68;
+  transform-origin: center center;
+  transition: height 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+  animation: v5WaveIdle 2.4s ease-in-out infinite;
+}
+
+.v5-wave-bar:nth-child(1) { height: 8px;  animation-delay: 0.00s; }
+.v5-wave-bar:nth-child(2) { height: 14px; animation-delay: 0.14s; }
+.v5-wave-bar:nth-child(3) { height: 19px; animation-delay: 0.28s; }
+.v5-wave-bar:nth-child(4) { height: 12px; animation-delay: 0.42s; }
+.v5-wave-bar:nth-child(5) { height: 22px; animation-delay: 0.56s; }
+.v5-wave-bar:nth-child(6) { height: 15px; animation-delay: 0.70s; }
+.v5-wave-bar:nth-child(7) { height: 18px; animation-delay: 0.84s; }
+.v5-wave-bar:nth-child(8) { height: 12px; animation-delay: 0.98s; }
+.v5-wave-bar:nth-child(9) { height: 8px;  animation-delay: 1.12s; }
+
+.v5-soundwave.playing .v5-wave-bar {
+  opacity: 1;
+  background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 34%, #a855f7 74%, #fbbf24 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.72), 0 0 18px rgba(168, 85, 247, 0.42);
+  animation: v5WaveBounce 0.56s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+.v5-soundwave.playing .v5-wave-bar:nth-child(1) { animation-duration: 0.48s; animation-delay: 0.00s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(2) { animation-duration: 0.42s; animation-delay: 0.07s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(3) { animation-duration: 0.54s; animation-delay: 0.14s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(4) { animation-duration: 0.39s; animation-delay: 0.21s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(5) { animation-duration: 0.46s; animation-delay: 0.05s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(6) { animation-duration: 0.52s; animation-delay: 0.18s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(7) { animation-duration: 0.41s; animation-delay: 0.11s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(8) { animation-duration: 0.49s; animation-delay: 0.24s; }
+.v5-soundwave.playing .v5-wave-bar:nth-child(9) { animation-duration: 0.45s; animation-delay: 0.09s; }
+
+@keyframes v5WaveIdle {
+  0%, 100% {
+    transform: scaleY(0.84);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scaleY(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes v5WaveBounce {
+  0% {
+    height: 7px;
+    transform: scaleY(0.85);
+  }
+  50% {
+    height: 26px;
+    transform: scaleY(1.08);
+  }
+  100% {
+    height: 12px;
+    transform: scaleY(0.92);
+  }
+}
+
+.v5-soundwave-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+  letter-spacing: 0.2px;
+  text-align: right;
+}
+
+/* ==================== 4. 听音大触控按钮组 (.v5-dict-btn) ==================== */
+.v5-dict-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.v5-dict-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(23, 33, 53, 0.92);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.v5-dict-btn:hover {
+  transform: translateY(-1px);
+}
+
+.v5-dict-btn:active {
+  transform: scale(0.97);
+}
+
+.v5-dict-btn-ico {
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.v5-dict-btn-primary {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(37, 99, 235, 0.26));
+  border-color: rgba(56, 189, 248, 0.56);
+  color: #e0f2fe;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.16);
+}
+
+.v5-dict-btn-primary:hover {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.38), rgba(37, 99, 235, 0.34));
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+}
+
+.v5-dict-btn-slow {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 116, 144, 0.22));
+  border-color: rgba(16, 185, 129, 0.44);
+  color: #d1fae5;
+}
+
+.v5-dict-btn-slow:hover {
+  border-color: var(--emerald);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(14, 116, 144, 0.3));
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.22);
+}
+
+.v5-dict-btn-double {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(99, 102, 241, 0.22));
+  border-color: rgba(168, 85, 247, 0.46);
+  color: #f3e8ff;
+}
+
+.v5-dict-btn-double:hover {
+  border-color: var(--purple);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(99, 102, 241, 0.3));
+  box-shadow: 0 5px 16px rgba(168, 85, 247, 0.25);
+}
+
+.v5-dict-btn-peek {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(30, 41, 59, 0.9));
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #fef3c7;
+}
+
+.v5-dict-btn-peek:hover {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(30, 41, 59, 0.95));
+  box-shadow: 0 5px 14px rgba(251, 191, 36, 0.2);
+}
+
+.v5-dict-btn-peek.is-peeked {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: #a7f3d0;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==================== 5. 偷看释义揭晓条 (.v5-dict-peek-box) ==================== */
+.v5-dict-peek-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(168, 85, 247, 0.14));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  animation: v5PeekSlideIn 0.2s ease;
+}
+
+@keyframes v5PeekSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.v5-dict-peek-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+  flex-shrink: 0;
+}
+
+.v5-dict-peek-zh {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.v5-dict-peek-phonetic {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bae6fd;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(9, 14, 26, 0.55);
+}
+
+/* Bottom lightweight hint */
+.v5-dict-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+/* ==================== 6. 战后听音战绩横幅 (.v5-dict-report-strip) ==================== */
+.v5-dict-report-strip {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 26, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 6px 20px rgba(8, 145, 178, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v5-dict-report-strip.tier-legend {
+  border-color: rgba(251, 191, 36, 0.62);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18), inset 0 0 18px rgba(56, 189, 248, 0.1);
+}
+
+.v5-dict-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.v5-dict-report-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v5-dict-report-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  flex-shrink: 0;
+}
+
+.v5-dict-report-title strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.v5-dict-report-tier {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+
+.v5-dict-report-strip.tier-legend .v5-dict-report-tier {
+  color: #fde68a;
+}
+
+.v5-dict-report-rate-box {
+  min-width: 170px;
+  flex: 0 1 220px;
+}
+
+.v5-dict-report-rate-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.v5-dict-report-rate-row span {
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.v5-dict-report-rate-row strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #38bdf8;
+}
+
+.v5-dict-report-strip.tier-legend .v5-dict-report-rate-row strong {
+  color: var(--gold);
+}
+
+.v5-dict-report-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.v5-dict-report-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #a855f7 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  transition: width 0.35s ease;
+}
+
+.v5-dict-report-strip.tier-legend .v5-dict-report-bar-fill {
+  background: linear-gradient(90deg, #38bdf8 0%, #a855f7 52%, #fbbf24 100%);
+}
+
+.v5-dict-report-metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v5-dict-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.v5-dict-metric-chip strong {
+  font-weight: 900;
+}
+
+.v5-dict-metric-chip.pure {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+.v5-dict-metric-chip.peek {
+  border-color: rgba(251, 191, 36, 0.38);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde68a;
+}
+
+.v5-dict-metric-chip.bonus {
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.15);
+  color: #e9d5ff;
+}
+
+/* ==================== 7. 移动端与平板响应式触控适配 ==================== */
+@media (max-width: 760px) {
+  .v5-dict-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .v5-dict-btn {
+    min-height: 44px;
+    font-size: 12.5px;
+    padding: 8px 8px;
+  }
+
+  .v5-soundwave-trigger {
+    padding: 7px 10px;
+  }
+
+  .v5-soundwave-caption {
+    font-size: 11px;
+  }
+
+  .v5-dict-report-rate-box {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .v5-dictation-deck {
+    padding: 10px 10px;
+  }
+
+  .v5-dict-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .v5-dict-btn {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-wave-bar,
+  .v5-soundwave.playing .v5-wave-bar,
+  .v5-dict-peek-box {
+    animation: none !important;
+  }
+}

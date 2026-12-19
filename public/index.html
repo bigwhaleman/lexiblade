@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>词锋对决 · LexiBlade V10 — 词阵破防 × 句法双修 × 场景实战 · 从简Clarvy</title>
+  <meta name="description" content="全端自适应科学分级英语学习与实战剧场：6大官方教材21,995词全量词库、8套真实情景实战剧本、竞技场词入句中挖空与Boss句法破防结界、听音盲拼专项与跨天艾宾浩斯遗忘曲线。由从简Clarvy (claudeai.chat) 构建发布。" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('lexiblade_theme_v1');
+        var theme = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+        document.documentElement.style.colorScheme = 'light';
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cpath d='M48 14L38 28L24 42L20 38L34 24L48 14Z' fill='%23fafaf9'/%3E%3Cpath d='M16 14L26 28L40 42L44 38L30 24L16 14Z' fill='%23818cf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css?v=10" />
+  <link rel="stylesheet" href="./css/social.css?v=11" />
+  <link rel="stylesheet" href="./css/v4-arena-promo.css?v=10" />
+  <link rel="stylesheet" href="./css/v5-touch-mobile.css?v=10" />
+  <link rel="stylesheet" href="./css/v5-dictation.css?v=10" />
+  <link rel="stylesheet" href="./css/v5-srs-curve.css?v=10" />
+  <link rel="stylesheet" href="./css/v6-campaign-map.css?v=12" />
+  <link rel="stylesheet" href="./css/v7-formation-hud.css?v=10" />
+  <link rel="stylesheet" href="./css/v7-vocab-browser.css?v=13" />
+  <link rel="stylesheet" href="./css/v8-theme-core.css?v=1" />
+  <link rel="stylesheet" href="./css/v8-theme-campaign.css?v=2" />
+  <link rel="stylesheet" href="./css/v8-theme-battle.css?v=1" />
+  <link rel="stylesheet" href="./css/v9-scenarios.css?v=2" />
+  <link rel="stylesheet" href="./css/v9-redesign.css?v=2" />
+  <link rel="stylesheet" href="./css/v10-focus.css?v=3" />
+  <link rel="stylesheet" href="./css/v10-grammar.css?v=2" />
+  <link rel="stylesheet" href="./css/v10-scenarios.css?v=2" />
+  <link rel="stylesheet" href="./css/v10-review.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-campaign.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-mistakes.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-ai-studio.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-daily.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-ai-tutor.css?v=1" />
+  <link rel="stylesheet" href="./css/v10-radio.css?v=1" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Global Navigation (V10 Minimalist Studio Header) -->
+    <header class="topbar">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <span class="brand-svg-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 5L10 14" />
+            <path d="M5 5l9 9" />
+            <path d="M14 5h5v5" />
+            <path d="M10 5H5v5" />
+            <path d="M10 14l-4 4" />
+            <path d="M14 14l4 4" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>词锋对决 <span class="brand-en">LexiBlade</span></h1>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button class="nav-btn active" data-view="lobby">备战大厅</button>
+        <button class="nav-btn" data-view="grammar">语法道场 <span id="nav-grammar-badge" class="badge-pill hidden">0</span></button>
+        <button class="nav-btn" data-view="scenarios">场景实战</button>
+        <button class="nav-btn" data-view="campaign">闯关地图 <span id="nav-campaign-badge" class="badge-pill hidden">●</span></button>
+        <button class="nav-btn" data-view="review">复习曲线 <span id="nav-review-badge" class="badge-pill hidden">0</span></button>
+        <button class="nav-btn" data-view="mistakes">错词熔炉 <span id="nav-mistake-count" class="badge-pill">0</span></button>
+        <div class="nav-more-wrap" id="nav-more-wrap">
+          <button id="btn-nav-more" type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">更多 <span aria-hidden="true">▾</span></button>
+          <div id="nav-more-menu" class="nav-more-menu" role="menu">
+            <button class="nav-btn" data-view="custom" role="menuitem"><span>自定义教材</span></button>
+            <button class="nav-btn" data-view="social" role="menuitem"><span>好友组队</span> <span id="nav-social-badge" class="badge-pill hidden">0</span></button>
+            <button class="nav-btn" data-view="leaderboard" role="menuitem"><span>全球战榜</span></button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-theme-toggle" class="icon-chip theme-toggle-chip" title="当前：日间明朗模式，点击切换至提亮星夜模式" aria-label="切换明暗主题">星夜</button>
+        <button id="btn-topbar-radio" type="button" class="icon-chip v10-radio-topbar-btn" title="打开词锋双轨随身听（24 讲情景广播剧 & 语法微课 + 私人词单磨耳朵 · 快捷键 Alt+R）" aria-haspopup="dialog" aria-controls="v10-drawer-radio">
+          <svg class="v10-nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span class="v10-radio-topbar-label">随身听</span>
+          <span class="lb-radio-live-dot" aria-hidden="true"></span>
+        </button>
+        <button id="btn-topbar-ai" type="button" class="icon-chip v10-ai-topbar-btn" title="打开从简 Clarvy 站内 AI 助教（随学随问、错词微故事、一键造词单 · 快捷键 Alt+/）" aria-haspopup="dialog" aria-controls="v10-drawer-ai"><span class="v10-ai-dot" aria-hidden="true"></span><span>AI 助教</span></button>
+        <button id="account-pill" class="account-pill" title="绑定或管理从简 Clarvy 平台账号">绑定从简账号</button>
+        <div class="audio-popover-wrap" id="audio-popover-wrap">
+          <button id="btn-audio-menu" type="button" class="icon-chip" aria-haspopup="true" aria-expanded="false" title="语音发音与平台设置">
+            <svg class="v10-nav-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.25" />
+              <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M12.42 3.58l-1.06 1.06M4.64 11.36l-1.06 1.06" />
+            </svg>
+            <span>设置</span>
+          </button>
+          <div id="audio-popover" class="audio-popover" role="dialog" aria-label="语音与设置">
+            <div class="audio-popover-title">语音与音效</div>
+            <div class="audio-popover-grid">
+              <button id="btn-accent" type="button" class="icon-chip" title="切换美式/英式发音">美音</button>
+              <button id="btn-speech-rate" type="button" class="icon-chip" title="切换朗读语速（常速 / 慢读 0.8×）">常速</button>
+            </div>
+            <button id="btn-mute" type="button" class="icon-chip" title="音效与朗读开关">音效开</button>
+            <div class="audio-popover-divider"></div>
+            <button id="btn-clarvy-about" type="button" class="clarvy-top-pill" data-clarvy-action="open-about" title="本站由从简Clarvy (claudeai.chat) 构建发布，点击了解AI助学与零门槛建站">关于从简 Clarvy</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: LOBBY (V10 Single-Focal-Point Hero + Progressive Disclosure Drawers) -->
+    <main id="view-lobby" class="view active">
+      <!-- Above-the-Fold Dual-Column Focus Hero -->
+      <section class="v10-hero" aria-label="核心体验与快速开战">
+        <div class="v10-hero-left">
+          <div class="v10-eyebrow">LEXIBLADE · 词阵破防 × 场景实战</div>
+          <h2 class="v10-display-title">把背单词，变成<br><span class="v10-title-accent">句法破防的词锋对决</span></h2>
+          <p class="v10-hero-lead">21,995 考纲全量词库实时入句拼斩，接轨 8 大真实英语情景实战。</p>
+
+          <div class="v10-hero-actions">
+            <button id="btn-v10-quick-start" type="button" class="v10-btn-primary">立即开启词锋对决 <span class="v10-arrow" aria-hidden="true">→</span></button>
+            <button id="btn-hero-daily" type="button" class="v10-btn-secondary">📅 每日同卷 · 今日挑战</button>
+            <button id="btn-hero-scenarios" type="button" class="v10-btn-secondary">进入场景实战剧场</button>
+          </div>
+
+          <!-- Monkeytype-style Single-Row Compact Config Dock -->
+          <div id="v10-config-dock" class="v10-config-dock" role="region" aria-label="当前对战配置摘要">
+            <button id="btn-open-textbook-drawer" type="button" class="v10-dock-seg" aria-haspopup="dialog" aria-controls="v10-drawer-textbook" title="切换考纲教材与关卡">
+              <span class="v10-dock-label">词库</span>
+              <span id="v10-pill-textbook" class="v10-dock-value">加载考纲教材…</span>
+              <span class="v10-dock-caret" aria-hidden="true">▾</span>
+            </button>
+            <span class="v10-dock-divider" aria-hidden="true"></span>
+            <button id="btn-open-config-drawer" type="button" class="v10-dock-seg" aria-haspopup="dialog" aria-controls="v10-drawer-config" title="调整英雄流派、容量、难度与专项训练">
+              <span class="v10-dock-label">配置</span>
+              <span id="v10-pill-config" class="v10-dock-value">疾风剑圣 · 6词 · 骑士 · 破壁开</span>
+              <span class="v10-dock-caret" aria-hidden="true">▾</span>
+            </button>
+            <span class="v10-dock-divider" aria-hidden="true"></span>
+            <button id="btn-open-words-preview" type="button" class="v10-dock-action" aria-haspopup="dialog" aria-controls="v10-drawer-textbook" title="查看本局武器词表与试听发音">本局词表</button>
+          </div>
+
+          <!-- Single-Line Restrained Learning Pulse -->
+          <div id="v10-pulse-inline" class="v10-pulse-inline" aria-live="polite">
+            <span class="v10-pulse-dot" aria-hidden="true"></span>
+            <span class="v10-pulse-text">今日待复习 <strong id="v10-pulse-srs-num">0</strong> 词</span>
+            <button type="button" class="v10-pulse-link" data-v10-nav="review">复习曲线</button>
+            <span class="v10-pulse-sep" aria-hidden="true">·</span>
+            <span id="v10-pulse-campaign-text" class="v10-pulse-text">闯关地图待开启</span>
+            <button type="button" class="v10-pulse-link" data-v10-nav="campaign">闯关地图</button>
+            <span class="v10-pulse-sep" aria-hidden="true">·</span>
+            <button type="button" class="v10-pulse-link" data-v10-nav="grammar">语法道场先学公式 →</button>
+            <span class="v10-pulse-sep" aria-hidden="true">·</span>
+            <span id="v10-pulse-streak-chip" class="v10-pulse-streak-chip" title="连续学习天数与连胜护盾">连胜 0 天 · 护盾 1/3</span>
+            <button type="button" class="v10-pulse-link" id="btn-v10-pulse-daily">每日同卷 →</button>
+          </div>
+        </div>
+
+        <div class="v10-hero-right">
+          <!-- 3-Second Interactive Hero Mini-Arena Stage -->
+          <div id="v10-hero-demo" class="v10-hero-demo" tabindex="-1" aria-label="LexiBlade 交互体验台"></div>
+        </div>
+      </section>
+
+      <!-- Stripe-Style 4-Metric Hairline Strip -->
+      <section class="v10-metrics-strip" aria-label="平台核心数据">
+        <button type="button" class="v10-metric-item v10-metric-btn" data-v10-action="open-textbook" aria-haspopup="dialog" aria-controls="v10-drawer-textbook" title="点击浏览 6 大官方考纲词库（21,995 词）">
+          <strong class="v10-metric-num">21,995</strong>
+          <span class="v10-metric-label">考纲词汇 <span class="v10-metric-arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="v10-metric-item v10-metric-btn" data-v10-nav="campaign" title="点击进入分级闯关世界地图">
+          <strong class="v10-metric-num">2,201</strong>
+          <span class="v10-metric-label">分级关卡 <span class="v10-metric-arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="v10-metric-item v10-metric-btn" data-v10-action="open-scenarios" title="点击进入 8 大真实情景实战剧场">
+          <strong class="v10-metric-num">8 大</strong>
+          <span class="v10-metric-label">情景剧场 <span class="v10-metric-arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="v10-metric-item v10-metric-btn" data-v10-nav="grammar" title="进入语法道场先学后战">
+          <strong class="v10-metric-num">4 阶</strong>
+          <span class="v10-metric-label">句法破防 <span class="v10-metric-arrow" aria-hidden="true">→</span></span>
+        </button>
+      </section>
+
+      <!-- Linear-Style 01 / 02 / 03 Core Pillars -->
+      <section class="v10-pillars-section" aria-label="三大核心特色">
+        <div class="v10-pillars-grid">
+          <article class="v10-pillar-card" data-v10-card-action="open-textbook">
+            <div class="v10-pillar-top">
+              <span class="v10-pillar-index">01</span>
+              <span class="v10-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15.5 4.5L7.5 12.5" />
+                  <path d="M11.5 4.5h4v4" />
+                  <path d="M4.5 15.5l3-3" />
+                  <path d="M5.5 10.5l4 4" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="v10-pillar-title">词入句中 · 句法破防</h3>
+            <p class="v10-pillar-desc">全量 6 大考纲词库在真实语境例句中拼斩锻造，Boss 蓄力期触发 1–4 速答句法结界。</p>
+            <div class="v10-pillar-links">
+              <button type="button" class="v10-pillar-link" data-v10-action="open-textbook">浏览 21,995 考纲词库 →</button>
+              <button type="button" class="v10-pillar-link v10-pillar-link-sub" data-v10-nav="grammar">语法道场先学公式 →</button>
+            </div>
+          </article>
+
+          <article class="v10-pillar-card" data-v10-card-action="open-scenarios">
+            <div class="v10-pillar-top">
+              <span class="v10-pillar-index">02</span>
+              <span class="v10-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 5.5A2 2 0 0 1 5.5 3.5h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-3.5 3v-3H5.5a2 2 0 0 1-2-2v-6z" />
+                  <path d="M7.5 8.5h5" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="v10-pillar-title">8 大情景实战剧场</h3>
+            <p class="v10-pillar-desc">把背过的考纲词立刻带入峰会社交、学术答辩与职场站会，拆解中式英语痛点并即时评分。</p>
+            <button type="button" class="v10-pillar-link" data-v10-action="open-scenarios">进入情景实战剧场 →</button>
+          </article>
+
+          <article class="v10-pillar-card" data-v10-card-action="open-review">
+            <div class="v10-pillar-top">
+              <span class="v10-pillar-index">03</span>
+              <span class="v10-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 14.5l4-4.5 3.5 2.5 5.5-7" />
+                  <path d="M13 5.5h3.5V9" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="v10-pillar-title">艾宾浩斯复习 × 闯关地图</h3>
+            <p class="v10-pillar-desc">跨天科学安排待复习队列，结合错词熔炉与分级世界地图，让短期记忆稳步固化。</p>
+            <button type="button" class="v10-pillar-link" data-v10-action="open-review">查看复习曲线与闯关 →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Below-the-Fold Secondary Band (Preserves Original Dynamic Hosts) -->
+      <section class="v10-secondary-band" aria-label="学习脉搏与精选实战">
+        <!-- V12 Phase 2B Daily Challenge Main Strip -->
+        <div id="lobby-daily-challenge-strip"></div>
+
+        <!-- V12 Phase 4 Dual-Track Radio & Vocab Drill Strip -->
+        <div id="lobby-radio-strip"></div>
+
+        <div class="lobby-pulse-row">
+          <!-- V5 Cross-Day Ebbinghaus SRS Today Review Banner -->
+          <div id="lobby-srs-banner"></div>
+          <!-- V6 Campaign World Map Quick Progress Strip -->
+          <div id="lobby-campaign-strip"></div>
+        </div>
+
+        <!-- V9 Scenario Studio Curated Entry Strip -->
+        <div id="lobby-scenarios-strip"></div>
+      </section>
+
+      <!-- Quiet Ecosystem Footer Band -->
+      <footer class="v10-footer-band">
+        <div id="lobby-clarvy-showcase"></div>
+      </footer>
+    </main>
+
+    <!-- VIEW 2: REAL-TIME COMBAT ARENA -->
+    <main id="view-arena" class="view">
+      <!-- Top Combat HUD -->
+      <div class="arena-hud">
+        <div class="hud-left">
+          <button id="btn-arena-exit" type="button" class="v10-arena-exit" title="退出对决并返回备战大厅">← 大厅</button>
+          <div class="timer-pill" id="hud-timer">06:00</div>
+          <div class="wave-badge">
+            <strong id="hud-wave-title">阶段 1 · 初铸军械</strong>
+            <span id="hud-wave-desc">拼写解锁武器，建立首次记忆锚点</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="wave-dots" id="hud-wave-dots">
+            <span class="wdot active" title="阶段1: 初铸">1初铸</span>
+            <span class="wdot" title="阶段2: 维护">2维护</span>
+            <span class="wdot" title="阶段3: 轮换">3轮换</span>
+            <span class="wdot" title="阶段4: 觉醒">4觉醒</span>
+          </div>
+          <div class="hud-stat"><span>已锻造</span><strong id="hud-forged">0/6</strong></div>
+          <div class="hud-stat"><span>记忆度</span><strong id="hud-mastery">0%</strong></div>
+          <div class="hud-stat"><span>连击</span><strong id="hud-combo" class="combo-num">0</strong></div>
+          <div class="hud-stat"><span>战分</span><strong id="hud-score">0</strong></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-arena-zen" type="button" class="btn-ghost btn-sm v10-zen-btn" aria-pressed="false" title="切换极简专注态（淡化次级控件）">◎ 极简</button>
+          <button id="btn-arena-ask-ai" type="button" class="btn-ghost btn-sm" title="暂停对决并向 AI 助教提问当前单词 (Alt+/)">💬 问 AI</button>
+          <button id="btn-pause" class="btn-ghost btn-sm">⏸️ 暂停</button>
+          <button id="btn-finish-early" class="btn-ghost btn-sm">📊 提前结课</button>
+        </div>
+      </div>
+
+      <!-- Co-op Team Synergy Bar (shown in Squad Battles) -->
+      <div id="team-battle-bar" class="hidden"></div>
+
+      <!-- V7 Unobstructed Twin-Wing Fighting VS Bar (Above Canvas: Zero Character Occlusion!) -->
+      <section class="arena-vs-bar" id="arena-vs-bar" aria-label="双方战斗状态条">
+        <!-- Hero Wing (Left) -->
+        <div class="vs-wing hero-wing">
+          <div class="combatant-bar hero-bar">
+            <div class="cbar-head">
+              <span><span id="hero-class-label">🗡️ 疾风剑圣</span> <em id="hero-shield-badge" class="mini-badge hidden">圣盾×1</em></span>
+              <strong id="hero-hp-text">100 / 100</strong>
+            </div>
+            <div class="bar-track"><div id="hero-hp-fill" class="bar-fill hp" style="width:100%"></div></div>
+            <div class="vs-sub-meters">
+              <div class="vs-sub-meter">
+                <div class="cbar-head">
+                  <span>⚡ 语法 SP</span>
+                  <strong id="hero-sp-text">15 / 100</strong>
+                </div>
+                <div class="bar-track thin"><div id="hero-sp-fill" class="bar-fill sp" style="width:15%"></div></div>
+              </div>
+              <div class="vs-sub-meter">
+                <div class="cbar-head">
+                  <span id="hero-rage-label">🔥 MAX 怒槽</span>
+                  <strong id="hero-rage-text">0%</strong>
+                </div>
+                <div class="bar-track rage-track">
+                  <div id="hero-rage-fill" class="bar-fill rage" style="width:0%"></div>
+                  <div class="rage-segments" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center VS Emblem -->
+        <div class="vs-center-badge" id="vs-center-badge">
+          <span class="vs-emblem">VS</span>
+          <span class="vs-dominance-pill" id="vs-dominance-pill">词阵对决</span>
+        </div>
+
+        <!-- Boss Wing (Right) -->
+        <div class="vs-wing boss-wing">
+          <div class="combatant-bar boss-bar">
+            <div class="cbar-head">
+              <strong id="boss-hp-text">920 / 920</strong>
+              <span><em id="boss-shield-badge" class="mini-badge purple hidden">遗忘盾×3</em> <span id="boss-emoji-icon">👹</span> <span id="boss-name-text">遗忘迷雾守卫</span></span>
+            </div>
+            <div class="bar-track"><div id="boss-hp-fill" class="bar-fill boss" style="width:100%"></div></div>
+            <div class="cbar-head mt-xs">
+              <span id="boss-charge-label">敌方魔阵蓄力</span>
+              <span>
+                <em id="counter-window-badge" class="counter-ready-pill hidden">⚡ 破阵窗口!</em>
+                <span id="max-mode-badge" class="mini-badge fire hidden">🔥 MAX 12s</span>
+                <span id="frenzy-badge" class="mini-badge fire hidden">🔥 暴走双倍!</span>
+              </span>
+            </div>
+            <div class="bar-track thin"><div id="boss-charge-fill" class="bar-fill charge" style="width:0%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pure Unobstructed Canvas Stage -->
+      <section class="stage-wrapper" id="stage-wrapper">
+        <canvas id="arena-canvas"></canvas>
+      </section>
+
+      <!-- Live Combat Ticker Bar (Cleanly below Canvas Stage) -->
+      <div class="combat-ticker-bar">
+        <div id="combat-ticker" class="combat-ticker">⚔️ 欢迎来到词锋破阵竞技场！敲击字母点亮战场元素词阵、推压 Boss 魔阵，红圈裂隙拼词触发 COUNTER 破阵！</div>
+      </div>
+
+      <!-- Main Control Deck: Word Forge + Grammar Skills -->
+      <section class="control-deck">
+        <!-- Left/Center: Word Forge Console -->
+        <div class="forge-console" id="forge-console">
+          <div class="forge-header">
+            <div class="forge-weapon-id">
+              <div id="active-weapon-icon" class="active-weapon-icon"></div>
+              <div>
+                <div class="forge-tags">
+                  <span id="active-status-tag" class="status-tag locked">⚒️ 待锻造武器 · Lv.1</span>
+                  <span id="active-weapon-name" class="weapon-title-tag">破雾探真矛</span>
+                  <span id="active-pos-tag" class="pos-tag">v.</span>
+                </div>
+                <div class="meaning-row">
+                  <h3 id="active-meaning">发现；发觉</h3>
+                  <span id="active-phonetic" class="phonetic">/dɪˈskʌvər/</span>
+                  <button id="btn-speak-word" class="btn-speak" title="朗读单词 (Tab)">🔊 听发音 <kbd>Tab</kbd></button>
+                </div>
+              </div>
+            </div>
+            <button id="btn-hint" class="btn-ghost btn-sm" title="揭示2个字母 (/ 或 Ctrl+H)">💡 微提示 <kbd>/</kbd></button>
+          </div>
+
+          <!-- V5 Acoustic Dictation Console (shown when dictationMode is enabled) -->
+          <div id="dictation-deck-host" class="hidden"></div>
+
+          <!-- Lv.1 Guided Syllable Encoding Strip -->
+          <div id="forge-encoding-strip" class="forge-encoding-strip hidden"></div>
+
+          <!-- V9 Context Cloze Sentence Strip (Word in Authentic Sentence) -->
+          <div id="v9-context-cloze" class="v9-context-cloze hidden"></div>
+
+          <!-- V9 Boss Syntax Barrier Inline Card / Ready Grammar Skill Pulse -->
+          <div id="v9-syntax-barrier-host" class="v9-barrier-host hidden"></div>
+
+          <!-- V7 Elemental Formation Duel Status & Tug-of-War Dashboard -->
+          <div id="formation-status-bar" class="v7-formation-bar"></div>
+
+          <!-- Letter Slots Visualization (Upgraded to Linked Rune Constellation Formation Deck) -->
+          <div id="letter-slots" class="letter-slots v7-formation-slots" aria-label="词阵阵眼拼写进度"></div>
+
+          <!-- Actual Input Field (Works seamlessly for Desktop Keyboard + Mobile Virtual Keyboard) -->
+          <form id="spell-form" class="spell-input-row" autocomplete="off">
+            <input
+              id="spell-input"
+              type="text"
+              inputmode="latin"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="在此输入英文单词，按 Enter 锻造 / 出招..."
+              aria-label="输入英文单词"
+            />
+            <button type="submit" class="btn-primary btn-cast">⚔️ 确认出招</button>
+          </form>
+
+          <!-- Friendly Chinese IME Warning -->
+          <div id="ime-warning" class="ime-warning hidden" role="status">⌨️ 检测到中文输入法，按 <kbd>Shift</kbd> 切回英文键盘即可畅快拼写</div>
+
+          <!-- Instant Spelling Correction Flash -->
+          <div id="spell-correct-flash" class="spell-correct-flash hidden" role="alert"></div>
+
+          <!-- V5 Touch / Tablet Anti-Occlusion Virtual Keyboard & Letter Tile Pad -->
+          <div id="touch-keyboard-host" class="v5-touch-kb-host"></div>
+
+          <div class="forge-footer">
+            <div class="forge-footer-top">
+              <span id="active-tip" class="tip-text">💡 助记：dis(去掉)+cover(盖子)→揭开盖子→发现</span>
+              <div class="forge-footer-right">
+                <button id="btn-speak-example" type="button" class="btn-speak-ex" title="朗读当前武器例句并展示中英例句">🔊 听例句</button>
+                <span id="active-example" class="example-text"></span>
+              </div>
+            </div>
+            <div id="active-example-box" class="active-example-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Right: MOBA Tactical Skill Bar + KOF MAX Burst -->
+        <aside class="skill-panel">
+          <div class="skill-panel-head">
+            <h4>⚡ 语法奥义 & 爆气</h4>
+            <span class="panel-hint">语法题释绝招 · 满怒爆气</span>
+          </div>
+          <div id="skill-buttons" class="skill-list">
+            <button class="skill-btn" data-skill="slash">
+              <div class="skill-top">
+                <span class="skill-name">⚡ 瞬息连斩</span>
+                <span class="skill-cost">35 SP · Alt+1</span>
+              </div>
+              <div class="skill-sub">语法填空 · 英文词刃穿透 + 全体修复</div>
+              <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+            </button>
+
+            <button class="skill-btn" data-skill="aegis">
+              <div class="skill-top">
+                <span class="skill-name">🛡️ 句法圣盾</span>
+                <span class="skill-cost">45 SP · Alt+2</span>
+              </div>
+              <div class="skill-sub">语法改错 · 环绕字母结界 + 回血格挡</div>
+              <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+            </button>
+
+            <button class="skill-btn" data-skill="meteor">
+              <div class="skill-top">
+                <span class="skill-name">🔥 词句天罚</span>
+                <span class="skill-cost">75 SP · Alt+3</span>
+              </div>
+              <div class="skill-sub">语序组句 · 金句字母陨石 + 双倍暴走</div>
+              <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+            </button>
+
+            <button id="btn-max-burst" class="skill-btn skill-max" type="button">
+              <div class="skill-top">
+                <span class="skill-name">💥 MAX 词魂爆气</span>
+                <span class="skill-cost" id="max-burst-cost">0/100 怒 · Alt+4</span>
+              </div>
+              <div class="skill-sub">12秒伤害×1.6 · 冻结武器耐久 · 字母火环</div>
+              <div class="skill-bar"><div id="max-burst-bar-fill" class="skill-bar-fill"></div></div>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Bottom: Dynamic Materialized Weapon Arsenal Dock -->
+      <section class="weapon-dock-section">
+        <div class="dock-head">
+          <span>🗡️ 单词武器军械库（点击任意槽位切换，橙色脉冲代表定时维护复习，紫色代表 Boss 封印盲拼）</span>
+          <span id="dock-alert-summary" class="dock-summary"></span>
+        </div>
+        <div id="weapon-dock" class="weapon-dock"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: POST-BATTLE MEMORY REPORT -->
+    <main id="view-report" class="view">
+      <section class="report-header panel">
+        <div class="grade-badge" id="report-grade">S</div>
+        <div class="report-title-wrap">
+          <h2 id="report-headline">课程通关！本局单词已深度烙印</h2>
+          <p id="report-subline">人教版高中英语 · 必修 文化遗产与科学精神 · 用时 06:00</p>
+        </div>
+        <div class="report-kpis">
+          <div class="kpi-card"><span>平均掌握度</span><strong id="rep-mastery">92%</strong></div>
+          <div class="kpi-card"><span>拼写准确率</span><strong id="rep-accuracy">90%</strong></div>
+          <div class="kpi-card"><span>语法奥义率</span><strong id="rep-grammar">100%</strong></div>
+          <div class="kpi-card"><span>最高连击</span><strong id="rep-combo">14</strong></div>
+          <div class="kpi-card"><span>总战分</span><strong id="rep-score">3840</strong></div>
+        </div>
+        <div id="report-mvp-strip" class="report-mvp-strip">
+          <div class="report-mvp-left">
+            <span id="rep-mvp-pill" class="mvp-score-pill">★ 13.8 · 金牌词匠 MVP</span>
+            <span id="rep-hero-pill" class="mvp-hero-pill">🗡️ 疾风剑圣</span>
+          </div>
+          <div class="report-mvp-right">
+            <span id="rep-syntax-chip" class="mvp-stat-chip">⚡ 句法破壁 0 次</span>
+            <span id="rep-counter-chip" class="mvp-stat-chip counter">⚡ 破招反杀 0 次</span>
+            <span id="rep-max-chip" class="mvp-stat-chip max-burst">🔥 MAX 爆气 0 次</span>
+          </div>
+        </div>
+        <!-- V5 Dictation Mode Report Badge -->
+        <div id="report-dictation-badge"></div>
+      </section>
+
+      <!-- V12 Phase 2B Daily Challenge Official Result Card -->
+      <div id="report-daily-card" class="hidden"></div>
+
+      <!-- V6 Campaign Stage Progression Result Card -->
+      <div id="report-campaign-card" class="hidden"></div>
+
+      <!-- Co-op Squad Battle Report Card (shown after Squad Battles) -->
+      <div id="report-team-card" class="hidden"></div>
+
+      <!-- V5 Cross-Day SRS Schedule Delta Card -->
+      <div id="report-srs-delta"></div>
+
+      <!-- V9 Post-Battle Real-World Scenario Recommendation Card -->
+      <div id="report-scenario-card"></div>
+
+      <!-- Honor-of-Kings 5-Axis Radar + Clarvy Poster & AI Coaching -->
+      <section class="mvp-radar-section">
+        <div class="mvp-radar-card">
+          <h4>🧭 五维词魂能力雷达</h4>
+          <div id="report-radar-svg"></div>
+        </div>
+        <div id="report-clarvy-card"></div>
+      </section>
+
+      <section class="report-body-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>🧠 本局单词记忆诊断矩阵</h3>
+            <span class="panel-hint">点击喇叭复听发音，查看错拼与掌握星级</span>
+          </div>
+          <div id="report-word-matrix" class="report-word-matrix"></div>
+        </div>
+
+        <aside class="panel report-side">
+          <div class="panel-head">
+            <h3>⚡ 本局语法技能复盘</h3>
+          </div>
+          <div id="report-grammar-list" class="report-grammar-list"></div>
+
+          <div class="leaderboard-submit-box">
+            <h4>🏆 刻录战绩到全球教材榜</h4>
+            <div class="submit-row">
+              <input id="submit-nickname" type="text" maxlength="18" placeholder="输入你的词匠昵称（如：星辰勇者）" />
+              <button id="btn-submit-score" class="btn-primary btn-sm">上传战绩</button>
+            </div>
+            <p id="submit-score-msg" class="panel-hint"></p>
+          </div>
+
+          <div class="report-actions">
+            <button id="btn-rematch-weak" class="btn-accent">🔥 针对薄弱词开启复仇局</button>
+            <button id="btn-export-cards" class="btn-ghost">📥 导出本局复习卡 (.md)</button>
+            <button id="btn-back-lobby" class="btn-primary">⚔️ 返回大厅选下一单元</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- VIEW 4: CUSTOM TEXTBOOK / DECK BUILDER -->
+    <main id="view-custom" class="view">
+      <div id="custom-clarvy-helper"></div>
+      <div class="custom-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>✨ 自建专属教材 / 单词词单</h3>
+            <button id="btn-load-sample-custom" class="btn-ghost btn-sm">📋 填入示例词单</button>
+          </div>
+          <p class="panel-hint mb-sm">每行输入一个单词（支持 <code>word - 中文释义</code> 格式，4~12个词），系统会自动匹配音节并将每个单词具象化为不同元素的专属武器！</p>
+
+          <div class="form-row-two">
+            <input id="custom-title" type="text" maxlength="32" placeholder="词单标题（如：高二期中必背10词）" />
+            <input id="custom-author" type="text" maxlength="18" placeholder="创建者昵称（选填）" />
+          </div>
+
+          <textarea id="custom-words-input" rows="10" placeholder="示例：
+resilient - 有韧性的；能迅速恢复的
+ignite - 点燃；激发
+clarity - 清晰；明晰
+momentum - 势头；动量
+strategy - 策略；战略
+endeavor - 努力；尝试
+luminous - 发光的；明亮的
+fortify - 加强；筑牢
+catalyst - 催化剂
+triumph - 胜利；凯旋"></textarea>
+
+          <div class="custom-actions">
+            <button id="btn-play-custom" class="btn-primary">⚔️ 立即用此词单开战</button>
+            <button id="btn-publish-custom" class="btn-ghost">💾 保存到我的词单库</button>
+          </div>
+          <p id="custom-msg" class="panel-hint mt-xs"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>📚 精选专题与自建词单（可直接开战）</h3>
+            <button id="btn-refresh-decks" class="btn-ghost btn-sm">🔄 刷新</button>
+          </div>
+          <div id="community-decks" class="community-decks-list">
+            <p class="empty-hint">正在加载社区词单...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 5: MISTAKES FORGE (Local Spaced Review Vault) -->
+    <main id="view-mistakes" class="view">
+      <div id="mistakes-view-root"></div>
+    </main>
+
+    <!-- VIEW 6: GLOBAL LEADERBOARD -->
+    <main id="view-leaderboard" class="view">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>🏆 词锋对决 · 全球教材排行榜</h3>
+            <p id="lb-global-stats" class="panel-hint">实时统计全站学习者的科学分级对战课战绩</p>
+          </div>
+          <div class="lb-filters">
+            <div class="lb-scope-tabs" id="lb-scope-tabs">
+              <button class="lb-scope-btn active" data-scope="all">🌐 全部</button>
+              <button class="lb-scope-btn" data-scope="friends">👥 好友榜</button>
+              <button class="lb-scope-btn" data-scope="teams">🛡️ 小队榜</button>
+              <button class="lb-scope-btn" data-scope="daily">📅 每日同卷</button>
+            </div>
+            <select id="lb-filter-date" class="hidden" aria-label="选择同卷日期"></select>
+            <select id="lb-filter-tb" aria-label="按教材筛选">
+              <option value="all">全部教材</option>
+            </select>
+            <button id="btn-refresh-lb" class="btn-ghost btn-sm">🔄 刷新榜单</button>
+          </div>
+        </div>
+        <div id="lb-daily-banner" class="hidden"></div>
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>词匠昵称 / 平台账号</th>
+                <th>教材 / 单元</th>
+                <th>评级</th>
+                <th>战分</th>
+                <th>记忆度</th>
+                <th>语法命中</th>
+                <th>最高连击</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody">
+              <tr><td colspan="8" class="empty-hint">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 7: PLATFORM ACCOUNT, FRIENDS & STUDY SQUADS -->
+    <main id="view-social" class="view">
+      <div id="social-root"></div>
+    </main>
+
+    <!-- VIEW 8: V5 CROSS-DAY EBBINGHAUS FORGETTING CURVE & SRS REVIEW CENTER -->
+    <main id="view-review" class="view">
+      <div id="srs-view-root"></div>
+    </main>
+
+    <!-- VIEW 9: V6 CAMPAIGN WORLD MAP & STAGE PROGRESSION -->
+    <main id="view-campaign" class="view">
+      <div id="campaign-view-root"></div>
+    </main>
+
+    <!-- VIEW 10: V9 SCENARIO STUDIO (Real-World Interactive English Scenarios) -->
+    <main id="view-scenarios" class="view">
+      <div id="scenarios-view-root"></div>
+    </main>
+
+    <!-- VIEW 11: V11 GRAMMAR DOJO (Learn -> Drill -> Battle -> Mistakes Loop) -->
+    <main id="view-grammar" class="view">
+      <div id="grammar-view-root"></div>
+    </main>
+
+    <!-- PROGRESSIVE DISCLOSURE DRAWER 1: TEXTBOOK, VOLUME, SEARCH & WEAPON PREVIEW (Top-Level for Fixed Viewport Stability) -->
+    <div id="v10-drawer-textbook" class="v10-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="v10-drawer-textbook-title" aria-hidden="true">
+      <div class="v10-drawer-panel v10-drawer-panel-wide">
+        <div class="v10-drawer-header">
+          <div class="v10-drawer-heading">
+            <h3 id="v10-drawer-textbook-title">考纲词库与本局词表</h3>
+            <p id="v10-drawer-textbook-summary" class="v10-drawer-sub">6 大官方考纲教材 · 21,995 词 / 2,201 关</p>
+          </div>
+          <button type="button" class="v10-drawer-close" data-v10-close-drawer="textbook" aria-label="关闭教材抽屉">✕</button>
+        </div>
+        <div class="v10-drawer-body">
+          <div class="panel panel-textbooks">
+            <div class="panel-head">
+              <h3>1. 选择教材来源</h3>
+              <span id="textbook-total-hint" class="panel-hint">6 大官方考纲教材 · 21,995 词 / 2,201 关（含 360 精编核心词 + 按需全量官方大纲）</span>
+            </div>
+            <div id="textbook-cards" class="textbook-grid"></div>
+
+            <div class="panel-head mt-md">
+              <h3>2. 选择分册卷轴与课程关卡</h3>
+              <span id="selected-unit-topic" class="panel-hint"></span>
+            </div>
+            <!-- V7 Official Full-Scale Vocab Toolbar, Volume Tabs & Instant Search -->
+            <div id="vocab-toolbar" class="v7-vocab-toolbar"></div>
+            <div id="vocab-volume-tabs" class="v7-volume-tabs"></div>
+            <div id="vocab-search-results" class="v7-search-results hidden"></div>
+            <div id="unit-pills" class="unit-pills"></div>
+            <div id="vocab-unit-pager" class="v7-unit-pager"></div>
+
+            <div class="panel-head mt-md">
+              <h3 id="preview-weapons-title">3. 本局 6 词具象化武器预览</h3>
+              <span class="panel-hint">点击武器试听发音 · 悬停查看音节与助记</span>
+            </div>
+            <div id="word-slice-pills" class="word-slice-pills"></div>
+            <div id="preview-weapons" class="preview-weapons-grid"></div>
+            <div id="vocab-attribution" class="v7-vocab-attribution"></div>
+          </div>
+        </div>
+        <div class="v10-drawer-footer">
+          <button type="button" class="v10-btn-secondary v10-btn-sm" data-v10-close-drawer="textbook">完成选择</button>
+          <button type="button" class="v10-btn-primary v10-btn-sm" data-v10-action="start-battle">用当前词表开战 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESSIVE DISCLOSURE DRAWER 2: BATTLE CONFIGURATION & LAUNCH (Top-Level for Fixed Viewport Stability) -->
+    <div id="v10-drawer-config" class="v10-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="v10-drawer-config-title" aria-hidden="true">
+      <div class="v10-drawer-panel">
+        <div class="v10-drawer-header">
+          <div class="v10-drawer-heading">
+            <h3 id="v10-drawer-config-title">对战课程与训练配置</h3>
+            <p class="v10-drawer-sub">流派、词量、难度、句法破壁与听音盲拼</p>
+          </div>
+          <button type="button" class="v10-drawer-close" data-v10-close-drawer="config" aria-label="关闭配置抽屉">✕</button>
+        </div>
+        <div class="v10-drawer-body">
+          <aside class="panel panel-launch">
+            <div class="panel-head">
+              <h3>对战课程配置</h3>
+            </div>
+
+            <div class="setting-group">
+              <label>选择词灵英雄流派（专属被动）</label>
+              <div class="hero-class-grid" id="hero-class-selector">
+                <button type="button" class="hero-class-card active" data-hero-class="blade_master">
+                  <span class="hc-icon">🗡️</span>
+                  <strong class="hc-title">疾风剑圣</strong>
+                  <span class="hc-role">刺客·极速连斩</span>
+                  <small class="hc-passive">快拼残影二连斩·高蓄怒</small>
+                </button>
+                <button type="button" class="hero-class-card" data-hero-class="arcane_mage">
+                  <span class="hc-icon">✨</span>
+                  <strong class="hc-title">星咏魔导</strong>
+                  <span class="hc-role">法师·语法爆发</span>
+                  <small class="hc-passive">拼词+4 SP·大招+25%</small>
+                </button>
+                <button type="button" class="hero-class-card" data-hero-class="aegis_knight">
+                  <span class="hc-icon">🛡️</span>
+                  <strong class="hc-title">圣辉守卫</strong>
+                  <span class="hc-role">战士·稳健护盾</span>
+                  <small class="hc-passive">开局1盾·拼错不断连</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label>课程容量模式</label>
+              <div class="segmented three mode-seg" id="mode-selector">
+                <button class="seg-btn active" data-mode="focus">
+                  <strong>黄金甜点 · 推荐</strong>
+                  <span>6分钟·6词 (3+3批)</span>
+                </button>
+                <button class="seg-btn" data-mode="standard">
+                  <strong>标准进阶局</strong>
+                  <span>10分钟·10词 (3+3+4)</span>
+                </button>
+                <button class="seg-btn" data-mode="quick">
+                  <strong>碎片速战局</strong>
+                  <span>3分钟·4词快速攻克</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label>对手难度</label>
+              <div class="segmented three" id="diff-selector">
+                <button class="seg-btn" data-diff="apprentice"><strong>学徒</strong><span>轻松上手</span></button>
+                <button class="seg-btn active" data-diff="knight"><strong>骑士</strong><span>推荐节奏</span></button>
+                <button class="seg-btn" data-diff="master"><strong>宗师</strong><span>高压挑战</span></button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="toggle-setting-row v9-barrier-toggle-card active" id="syntax-barrier-toggle-card" for="toggle-syntax-barrier">
+                <span class="toggle-setting-text">
+                  <strong>⚡ 句法破壁双修 <span class="v9-pill-tag">默认开</span></strong>
+                  <small>触发 Boss 句法结界与语境挖空 · 按 1–4 速答破防享 12s 易伤 ×1.35</small>
+                </span>
+                <span class="switch-wrap">
+                  <input type="checkbox" id="toggle-syntax-barrier" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+            </div>
+
+            <div id="v11-grammar-preview-host" class="v11-grammar-preview-host"></div>
+
+            <details class="v9-advanced-details">
+              <summary>进阶训练配置（拼写辅助 / 听音盲拼 / 语法宽松）</summary>
+              <div class="v9-advanced-body">
+                <div class="setting-group">
+                  <label>初铸拼写辅助</label>
+                  <div class="segmented three assist-seg" id="assist-selector">
+                    <button class="seg-btn active" data-assist="guided">
+                      <strong>先看后盲 · 推荐</strong>
+                      <span>初铸先编码→再盲拼</span>
+                    </button>
+                    <button class="seg-btn" data-assist="standard">
+                      <strong>首尾进阶</strong>
+                      <span>首尾提示→逐步盲拼</span>
+                    </button>
+                    <button class="seg-btn" data-assist="hardcore">
+                      <strong>硬核盲测</strong>
+                      <span>纯听音看义测拼写</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="setting-group">
+                  <label class="toggle-setting-row v5-dictation-toggle-card" id="dictation-toggle-card" for="toggle-dictation-mode">
+                    <span class="toggle-setting-text">
+                      <strong>🎧 纯听音盲拼 Boss 战 <span class="v5-dict-new-tag">专项</span></strong>
+                      <small>隐藏中文与音标靠听音拼词 · 延长听音保护 · 无偷看伤害 +25%</small>
+                    </span>
+                    <span class="switch-wrap">
+                      <input type="checkbox" id="toggle-dictation-mode" />
+                      <span class="switch-slider"></span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="setting-group">
+                  <label class="toggle-setting-row" for="toggle-relaxed-grammar">
+                    <span class="toggle-setting-text">
+                      <strong>📖 语法宽松思考 (+15s)</strong>
+                      <small>延长语法奥义倒计时，从容读懂考点</small>
+                    </span>
+                    <span class="switch-wrap">
+                      <input type="checkbox" id="toggle-relaxed-grammar" />
+                      <span class="switch-slider"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <div class="summary-box">
+              <div class="summary-row"><span>当前教材</span><strong id="launch-tb-name">-</strong></div>
+              <div class="summary-row"><span>本局容量</span><strong id="launch-capacity-desc">6词 (3+3分批滚雪球)</strong></div>
+              <div class="summary-row"><span>语法双修</span><strong id="launch-grammar-tier">-</strong></div>
+              <div class="summary-row"><span>本地累计掌握</span><strong id="launch-mastered-count">0 词</strong></div>
+              <div class="summary-row"><span>跨天曲线待复习</span><strong id="launch-srs-due">0 词</strong></div>
+            </div>
+
+            <button id="btn-start-battle" class="btn-primary btn-launch">
+              进入竞技场 · 开启英语对决
+            </button>
+
+            <button id="btn-go-squad" class="btn-ghost btn-sm" style="width:100%;margin-top:8px;">
+              👥 用从简平台账号加好友 · 组队共学英语 →
+            </button>
+
+            <p class="shortcut-note">⌨️ 全键盘流：敲字母蓄能 · <kbd>Enter</kbd> 出招 · <kbd>1–4</kbd> 句法破壁 · <kbd>Tab</kbd> 发音 · <kbd>/</kbd> 微提示 · <kbd>Alt+1/2/3</kbd> 语法大招 · <kbd>Alt+4</kbd> MAX爆气</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESSIVE DISCLOSURE DRAWER 3: CLARVY NATIVE AI STUDIO -->
+    <div id="v10-drawer-ai" class="v10-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="v10-drawer-ai-title" aria-hidden="true">
+      <div class="v10-drawer-panel v10-drawer-panel-ai">
+        <div class="v10-drawer-header">
+          <div class="v10-drawer-heading">
+            <h3 id="v10-drawer-ai-title">✦ 从简 AI 助教工作台</h3>
+            <p class="v10-drawer-sub">随学随问 · 错词微故事 · 一键造词单 · 按本人从简额度透明计费</p>
+          </div>
+          <button type="button" class="v10-drawer-close" data-v10-close-drawer="ai" aria-label="关闭 AI 助教抽屉">✕</button>
+        </div>
+        <div class="v10-drawer-body">
+          <div id="v10-ai-drawer-root"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESSIVE DISCLOSURE DRAWER 4: LEXIBLADE V12 DUAL-TRACK RADIO & DRILL -->
+    <div id="v10-drawer-radio" class="v10-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="v10-drawer-radio-title" aria-hidden="true">
+      <div class="v10-drawer-panel v10-drawer-panel-radio">
+        <div class="v10-drawer-header">
+          <div class="v10-drawer-heading">
+            <h3 id="v10-drawer-radio-title">🎧 词锋双轨随身听</h3>
+            <p class="v10-drawer-sub">24 讲情景广播剧 & 语法秒杀微课 · 私人词单磨耳朵（Alt+R）</p>
+          </div>
+          <button type="button" class="v10-drawer-close" data-v10-close-drawer="radio" aria-label="关闭随身听抽屉">✕</button>
+        </div>
+        <div class="v10-drawer-body">
+          <div id="v10-radio-drawer-root"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL FLOATING AI TUTOR FAB (Auto-hidden in Arena & Drawer Lock) -->
+    <button
+      id="v10-floating-tutor-fab"
+      type="button"
+      class="v10-tutor-fab"
+      aria-haspopup="dialog"
+      aria-controls="v10-drawer-ai"
+      title="随时呼出全场景 AI 英语助教（快捷键 Alt+/）"
+    >
+      <span class="v10-tutor-fab-dot" aria-hidden="true"></span>
+      <span class="v10-tutor-fab-label">问 AI 助教</span>
+      <kbd class="v10-tutor-fab-kbd" aria-hidden="true">Alt+/</kbd>
+    </button>
+
+    <!-- MODAL: GRAMMAR SKILL CASTING -->
+    <div id="grammar-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card grammar-card">
+        <div class="modal-head">
+          <div>
+            <span id="gm-badge" class="status-tag arcane">⚡ 语法填空</span>
+            <h3 id="gm-title">瞬息连斩 · 语法吟唱</h3>
+          </div>
+          <div class="gm-timer-wrap">
+            <span>施法倒计时</span>
+            <strong id="gm-timer">15s</strong>
+          </div>
+        </div>
+
+        <div class="gm-point-row">
+          <div class="gm-point-left">
+            <span>核心考点：<strong id="gm-point">现在完成时</strong></span>
+            <button id="btn-gm-hint" type="button" class="v11-gm-hint-btn" aria-expanded="false" title="查看核心公式口诀 (Alt+H)">💡 看公式口诀</button>
+          </div>
+          <span class="panel-hint">快捷键：<kbd>1</kbd>-<kbd>4</kbd> 选择选项</span>
+        </div>
+        <div id="gm-hint-box" class="v11-gm-hint-box hidden"></div>
+
+        <div id="gm-prompt" class="gm-prompt"></div>
+
+        <!-- Choice mode (fill / fix) -->
+        <div id="gm-options" class="gm-options"></div>
+
+        <!-- Order mode (sentence chunk builder) -->
+        <div id="gm-order-area" class="gm-order-area hidden">
+          <div class="order-target-label">已拼接句型（点击词块可撤销）：</div>
+          <div id="gm-order-selected" class="order-slots"></div>
+          <div class="order-target-label mt-sm">备选词块（按正确英语语序依次点击）：</div>
+          <div id="gm-order-pool" class="order-pool"></div>
+          <div class="order-actions">
+            <button id="btn-order-reset" class="btn-ghost btn-sm">↩️ 重置语序</button>
+            <button id="btn-order-submit" class="btn-primary">🔥 确认语序释放奥义</button>
+          </div>
+        </div>
+
+        <!-- Instant micro-explanation feedback -->
+        <div id="gm-feedback" class="gm-feedback hidden">
+          <div id="gm-feedback-title" class="gm-fb-title"></div>
+          <p id="gm-feedback-exp" class="gm-fb-exp"></p>
+          <button id="btn-gm-continue" class="btn-primary btn-sm">继续战斗 (Enter)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: PAUSE OVERLAY -->
+    <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card pause-card">
+        <h3>⏸️ 课程已暂停</h3>
+        <p id="pause-modal-desc" class="panel-hint">深呼吸，你的武器与复习计时已安全冻结。</p>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn-primary">▶️ 继续对决</button>
+          <button id="btn-pause-ask-ai" type="button" class="btn-ghost">💬 问 AI 助教（带入本局单词）</button>
+          <button id="btn-pause-report" class="btn-ghost">📊 提前结束并生成记忆报告</button>
+          <button id="btn-pause-quit" class="btn-ghost">🏠 返回大厅</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: CLARVY PLATFORM ACCOUNT CENTER -->
+    <div id="account-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="从简平台账号中心">
+      <div class="modal-card social-modal-card">
+        <div id="account-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: INCOMING FRIEND / TEAM INVITE -->
+    <div id="invite-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="好友或小队邀请">
+      <div class="modal-card social-modal-card">
+        <div id="invite-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: ABOUT CLARVY PLATFORM & WIN-WIN CO-CREATION -->
+    <div id="clarvy-about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="关于从简Clarvy平台">
+      <div class="modal-card clarvy-about-modal-shell">
+        <div id="clarvy-about-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: HIGH-RES BATTLE POSTER PREVIEW -->
+    <div id="poster-preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="战绩分享海报预览">
+      <div class="modal-card poster-modal-card">
+        <div class="modal-head">
+          <h3>🖼️ 荣耀战绩海报预览</h3>
+          <button type="button" class="btn-ghost btn-sm" data-clarvy-action="close-poster">✕</button>
+        </div>
+        <div id="poster-preview-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=23"></script>
+  <script type="module" src="./js/v10-shell.js?v=6"></script>
+</body>
+</html>

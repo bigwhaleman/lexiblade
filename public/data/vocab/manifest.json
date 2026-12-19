@@ -1,0 +1,313 @@
+{
+  "version": "7.0",
+  "generatedAt": "2026-11-28T12:47:35Z",
+  "wordsPerUnit": 10,
+  "totalExtraWords": 21635,
+  "totalExtraUnits": 2165,
+  "textbooks": [
+    {
+      "id": "pep-junior",
+      "file": "./data/vocab/pep-junior.json",
+      "officialTarget": "义务教育课标 · 人教版初中全册 + 中考大纲",
+      "extraWords": 2146,
+      "extraUnits": 215,
+      "sizeBytes": 186490,
+      "volumes": [
+        {
+          "id": "pep-j-vol1",
+          "name": "七年级上册",
+          "badge": "人教七上",
+          "topic": "入门日常、校园交际与基础句型核心词",
+          "wordCount": 329,
+          "unitCount": 33
+        },
+        {
+          "id": "pep-j-vol2",
+          "name": "七年级下册",
+          "badge": "人教七下",
+          "topic": "生活作息、动物自然与日常动作核心词",
+          "wordCount": 379,
+          "unitCount": 38
+        },
+        {
+          "id": "pep-j-vol3",
+          "name": "八年级上册",
+          "badge": "人教八上",
+          "topic": "假期经历、健康习惯与未来规划核心词",
+          "wordCount": 320,
+          "unitCount": 32
+        },
+        {
+          "id": "pep-j-vol4",
+          "name": "八年级下册",
+          "badge": "人教八下",
+          "topic": "志愿互助、故事阅读与自然探索核心词",
+          "wordCount": 328,
+          "unitCount": 33
+        },
+        {
+          "id": "pep-j-vol5",
+          "name": "九年级全册",
+          "badge": "人教九全",
+          "topic": "学习策略、发明创造与环保文化核心词",
+          "wordCount": 430,
+          "unitCount": 43
+        },
+        {
+          "id": "pep-j-vol6",
+          "name": "中考高频冲刺",
+          "badge": "中考大纲",
+          "topic": "义务教育课标与中考真题高频完备词库",
+          "wordCount": 360,
+          "unitCount": 36
+        }
+      ]
+    },
+    {
+      "id": "pep-senior",
+      "file": "./data/vocab/pep-senior.json",
+      "officialTarget": "普通高中课标 · 人教版必修/选修 + 高考 3500 大纲",
+      "extraWords": 3513,
+      "extraUnits": 352,
+      "sizeBytes": 298770,
+      "volumes": [
+        {
+          "id": "pep-s-vol1",
+          "name": "必修 1–2",
+          "badge": "必修1–2",
+          "topic": "青春成长、语言文化与自然灾难高频词",
+          "wordCount": 440,
+          "unitCount": 44
+        },
+        {
+          "id": "pep-s-vol2",
+          "name": "必修 3–4",
+          "badge": "必修3–4",
+          "topic": "节日传统、天文探索与农业人文核心词",
+          "wordCount": 490,
+          "unitCount": 49
+        },
+        {
+          "id": "pep-s-vol3",
+          "name": "必修 5",
+          "badge": "必修5",
+          "topic": "科学精神、急救常识与新闻传媒核心词",
+          "wordCount": 288,
+          "unitCount": 29
+        },
+        {
+          "id": "pep-s-vol4",
+          "name": "选修 6–7",
+          "badge": "选修6–7",
+          "topic": "艺术审美、全球气候与科技前沿进阶词",
+          "wordCount": 596,
+          "unitCount": 60
+        },
+        {
+          "id": "pep-s-vol5",
+          "name": "选修 8–9",
+          "badge": "选修8–9",
+          "topic": "生命科学、历史文明与跨文化思辨词",
+          "wordCount": 489,
+          "unitCount": 49
+        },
+        {
+          "id": "pep-s-vol6",
+          "name": "高考 3500 完备冲刺",
+          "badge": "高考3500",
+          "topic": "新课标高考 3500 大纲完备高频冲刺词",
+          "wordCount": 1210,
+          "unitCount": 121
+        }
+      ]
+    },
+    {
+      "id": "nce",
+      "file": "./data/vocab/nce.json",
+      "officialTarget": "朗文 · 外研社 新概念英语 1–4 册全册大纲",
+      "extraWords": 2976,
+      "extraUnits": 298,
+      "sizeBytes": 245349,
+      "volumes": [
+        {
+          "id": "nce-vol1",
+          "name": "第一册·基础构句",
+          "badge": "NCE 1",
+          "topic": "日常情景对话、基础语法与高频入门词",
+          "wordCount": 748,
+          "unitCount": 75
+        },
+        {
+          "id": "nce-vol2",
+          "name": "第二册·经典叙事",
+          "badge": "NCE 2",
+          "topic": "鲜活故事动词、地道表达与实用句型词",
+          "wordCount": 718,
+          "unitCount": 72
+        },
+        {
+          "id": "nce-vol3",
+          "name": "第三册·思辨进阶",
+          "badge": "NCE 3",
+          "topic": "高级叙事、社会议题与书面语精确词",
+          "wordCount": 940,
+          "unitCount": 94
+        },
+        {
+          "id": "nce-vol4",
+          "name": "第四册·名篇拔高",
+          "badge": "NCE 4",
+          "topic": "人文科普、哲学思辨与流利阅读高阶词",
+          "wordCount": 570,
+          "unitCount": 57
+        }
+      ]
+    },
+    {
+      "id": "cet4",
+      "file": "./data/vocab/cet4.json",
+      "officialTarget": "大学英语四级考试大纲 · CET-4 全量词库",
+      "extraWords": 4000,
+      "extraUnits": 400,
+      "sizeBytes": 350699,
+      "volumes": [
+        {
+          "id": "cet4-vol1",
+          "name": "四级超高频核心",
+          "badge": "4–5★核心",
+          "topic": "Collins 4–5★ 历年四级听读写超高频必考词",
+          "wordCount": 1100,
+          "unitCount": 110
+        },
+        {
+          "id": "cet4-vol2",
+          "name": "四级主力高频",
+          "badge": "3★主力",
+          "topic": "四级阅读理解与段落翻译主力高频词",
+          "wordCount": 960,
+          "unitCount": 96
+        },
+        {
+          "id": "cet4-vol3",
+          "name": "四级常考进阶",
+          "badge": "2★常考",
+          "topic": "完形填空、同义替换与高频语境进阶词",
+          "wordCount": 960,
+          "unitCount": 96
+        },
+        {
+          "id": "cet4-vol4",
+          "name": "四级大纲完备",
+          "badge": "大纲完备",
+          "topic": "CET-4 考试大纲全覆盖冲刺与查漏补缺词",
+          "wordCount": 980,
+          "unitCount": 98
+        }
+      ]
+    },
+    {
+      "id": "cet6",
+      "file": "./data/vocab/cet6.json",
+      "officialTarget": "大学英语六级 & 考研英语大纲 · 全量词库",
+      "extraWords": 5100,
+      "extraUnits": 510,
+      "sizeBytes": 447731,
+      "volumes": [
+        {
+          "id": "cet6-vol1",
+          "name": "六级核心高频",
+          "badge": "六级高频",
+          "topic": "大学英语六级真题阅读与听力超高频核心词",
+          "wordCount": 1300,
+          "unitCount": 130
+        },
+        {
+          "id": "cet6-vol2",
+          "name": "考研高频主力",
+          "badge": "考研主力",
+          "topic": "考研英语一/二真题阅读与完形主力核心词",
+          "wordCount": 1300,
+          "unitCount": 130
+        },
+        {
+          "id": "cet6-vol3",
+          "name": "六级/考研进阶",
+          "badge": "双考进阶",
+          "topic": "学术论证、社科评论与长难句高频进阶词",
+          "wordCount": 1250,
+          "unitCount": 125
+        },
+        {
+          "id": "cet6-vol4",
+          "name": "高阶大纲冲刺",
+          "badge": "高阶冲刺",
+          "topic": "六级与考研大纲全覆盖高分冲刺完备词",
+          "wordCount": 1250,
+          "unitCount": 125
+        }
+      ]
+    },
+    {
+      "id": "ielts",
+      "file": "./data/vocab/ielts.json",
+      "officialTarget": "IELTS 雅思 & TOEFL 托福学术全量词库",
+      "extraWords": 3900,
+      "extraUnits": 390,
+      "sizeBytes": 345112,
+      "volumes": [
+        {
+          "id": "ielts-vol1",
+          "name": "雅思读写核心",
+          "badge": "雅思核心",
+          "topic": "IELTS 学术读写与听力高频核心精准词",
+          "wordCount": 1000,
+          "unitCount": 100
+        },
+        {
+          "id": "ielts-vol2",
+          "name": "托福学术高频",
+          "badge": "托福高频",
+          "topic": "TOEFL 学科讲座与自然科学高频核心词",
+          "wordCount": 1000,
+          "unitCount": 100
+        },
+        {
+          "id": "ielts-vol3",
+          "name": "国际高分进阶",
+          "badge": "高分进阶",
+          "topic": "雅思 7.5+ 与托福 105+ 同义替换进阶词",
+          "wordCount": 1000,
+          "unitCount": 100
+        },
+        {
+          "id": "ielts-vol4",
+          "name": "学术冲刺完备",
+          "badge": "学术冲刺",
+          "topic": "留学英语学术论文与深度阅读高阶冲刺词",
+          "wordCount": 900,
+          "unitCount": 90
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "ECDICT",
+      "license": "MIT",
+      "url": "https://github.com/skywind3000/ECDICT",
+      "usage": "IPA 音标、Collins/BNC/FRQ 词频分级与考试大纲标签"
+    },
+    {
+      "name": "english-vocabulary",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/kajweb/dict",
+      "usage": "精炼中文词性释义与高频地道短语搭配"
+    },
+    {
+      "name": "DictionaryData",
+      "license": "Apache-2.0",
+      "url": "https://github.com/LinXueyuanStdio/DictionaryData",
+      "usage": "人教版初高中原书分册、新概念 1–4 册及四六级/雅思托福书目映射"
+    }
+  ]
+}
